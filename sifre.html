@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şifre Kontrol · 2FA Atölyesi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">🔐 2FA Atölyesi</a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="sifre.html" aria-current="page">🔑 Şifre Kontrol</a>
+        <a href="simulasyon.html">📱 2FA Simülasyonu</a>
+        <a href="senaryolar.html">🧩 Senaryolar</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sim-strip">⚠️ Gerçek şifreni yazma! Uydurma şifrelerle dene. Yazdıkların kaydedilmez ve hiçbir yere gönderilmez.</div>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>🔑 Şifre Kontrol</h1>
+      <p>Bir şifre yaz ve ne kadar güçlü olduğunu gör. Bir hacker'ın bilgisayarı onu ne kadar sürede tahmin edebilir?</p>
+    </section>
+
+    <div class="pw-layout">
+      <section class="card">
+        <label for="pw" class="pw-label">Denemek istediğin şifre</label>
+        <div class="pw-input-wrap">
+          <input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Örnek: kedi123">
+          <button id="pwToggle" class="btn" type="button">👁️ Göster</button>
+        </div>
+
+        <div class="meter" aria-hidden="true"><div class="meter-bar" id="meterBar"></div></div>
+        <div class="meter-row" aria-live="polite"><strong id="levelText">Bir şifre yaz...</strong><span id="lenText"></span></div>
+
+        <div class="crack">⏱️ Hızlı bir bilgisayar bu şifreyi tahmin etmek için: <b id="crackTime">—</b></div>
+
+        <ul class="checks" id="checks"></ul>
+        <div class="warn-box" id="warnBox" hidden></div>
+
+        <div class="try">
+          <span>Bunları dene:</span>
+          <button class="btn btn-sm" data-try="123456">123456</button>
+          <button class="btn btn-sm" data-try="kedi123">kedi123</button>
+          <button class="btn btn-sm" data-try="deniz2012">deniz2012</button>
+          <button class="btn btn-sm" data-try="Kedi123!">Kedi123!</button>
+          <button class="btn btn-sm" data-try="Mor-Fil-Gitar-Bulut">Mor-Fil-Gitar-Bulut</button>
+        </div>
+      </section>
+
+      <aside class="card tips">
+        <h2>💡 Güçlü şifre ipuçları</h2>
+        <ol>
+          <li><b>Uzun olsun:</b> en az 12 karakter. Uzunluk, karmaşıklıktan daha önemli!</li>
+          <li><b>Parola cümlesi</b> kullan: birbiriyle ilgisiz 3-4 kelimeyi birleştir.</li>
+          <li>Adını, doğum yılını, takımını veya evcil hayvanının adını <b>kullanma</b>.</li>
+          <li>Her hesap için <b>farklı</b> bir şifre seç.</li>
+          <li>Şifreni <b>kimseyle</b> paylaşma, en yakın arkadaşınla bile.</li>
+        </ol>
+        <div class="tip-box idea">🧠 <b>Parola cümlesi örneği:</b> <code>Mor-Fil-Gitar-Bulut</code><br>Hatırlaması kolay, tahmin etmesi çok zor!</div>
+        <div class="tip-box twofa">🔐 En güçlü şifre bile bir sızıntıda çalınabilir. Bu yüzden <b>2FA</b>'yı da aç! <a href="simulasyon.html">Simülasyona git →</a></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">CEIT207 · Eğitim amaçlı simülasyon</footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/password.js"></script>
+</body>
+</html>

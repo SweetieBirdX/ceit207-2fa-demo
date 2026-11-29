@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2FA Simülasyonu · 2FA Atölyesi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">🔐 2FA Atölyesi</a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="sifre.html">🔑 Şifre Kontrol</a>
+        <a href="simulasyon.html" aria-current="page">📱 2FA Simülasyonu</a>
+        <a href="senaryolar.html">🧩 Senaryolar</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sim-strip">⚠️ Bu bir simülasyondur. Gerçek şifreni yazma. Hiçbir bilgi internete gönderilmez.</div>
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="Simülasyon modu">
+      <button class="tab" role="tab" data-tab="kapali" aria-controls="tab-kapali">🔓 2FA Kapalı</button>
+      <button class="tab" role="tab" data-tab="acik" aria-controls="tab-acik">🔐 2FA Açık</button>
+      <button class="tab" role="tab" data-tab="yanyana" aria-controls="tab-yanyana">⚖️ Yan yana</button>
+    </div>
+    <section id="tab-kapali" role="tabpanel" hidden></section>
+    <section id="tab-acik" role="tabpanel" hidden></section>
+    <section id="tab-yanyana" role="tabpanel" hidden></section>
+  </main>
+
+  <script src="js/util.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/simulation.js"></script>
+</body>
+</html>

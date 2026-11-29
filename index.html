@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2FA Atölyesi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">🔐 2FA Atölyesi</a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="index.html" aria-current="page">Ana Sayfa</a>
+        <a href="sifre.html">🔑 Şifre Kontrol</a>
+        <a href="simulasyon.html">📱 2FA Simülasyonu</a>
+        <a href="senaryolar.html">🧩 Senaryolar</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sim-strip">⚠️ Bu bir simülasyondur. Gerçek hesabını veya şifreni kullanma. Hiçbir bilgi internete gönderilmez.</div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">CEIT207 · Dijital güvenlik</span>
+        <h1>Hesabını <span class="hl">iki kilitle</span> koru! 🔐</h1>
+        <p><b>İki adımlı doğrulama (2FA)</b>, hesabına girerken şifrenden sonra telefonuna gelen bir kodu da sorar. Şifren çalınsa bile kod sende olduğu için kimse giremez.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="simulasyon.html">▶ Simülasyonu başlat</a>
+          <a class="btn btn-lg" href="sifre.html">🔑 Şifreni test et</a>
+        </div>
+      </div>
+      <div class="locks" aria-label="2FA: şifre artı telefona gelen kod">
+        <div class="lock-card">
+          <div class="lock-step">1. kilit</div>
+          <div class="lock-emoji">🔑</div>
+          <b>Şifre</b>
+          <small>Bildiğin bir şey</small>
+        </div>
+        <div class="plus">+</div>
+        <div class="lock-card">
+          <div class="lock-step">2. kilit</div>
+          <div class="lock-emoji">📱</div>
+          <b>Telefona gelen kod</b>
+          <small>Sahip olduğun bir şey</small>
+        </div>
+        <div class="equals">= 🛡️ Hacker şifreni bilse bile giremez!</div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <a class="card feature" href="sifre.html">
+        <div class="f-top"><span class="f-emoji">🔑</span><span class="f-num">1</span></div>
+        <h2>Şifre Kontrol</h2>
+        <p>Şifren ne kadar güçlü? Bir bilgisayar onu kaç saniyede tahmin eder? Uydurma şifrelerle dene.</p>
+        <span class="f-go">Başla →</span>
+      </a>
+      <a class="card feature" href="simulasyon.html">
+        <div class="f-top"><span class="f-emoji">📱</span><span class="f-num">2</span></div>
+        <h2>2FA Simülasyonu</h2>
+        <p>Demo telefonla 2FA'yı adım adım aç. Hacker şifreni çalınca 2FA kapalıyken ve açıkken ne oluyor, gör!</p>
+        <span class="f-go">Başla →</span>
+      </a>
+      <a class="card feature" href="senaryolar.html">
+        <div class="f-top"><span class="f-emoji">🧩</span><span class="f-num">3</span></div>
+        <h2>Senaryolar · 4. Ders</h2>
+        <p>Kısa durumlarda doğru kararı ver, açıklamaları oku ve rozetini kazan.</p>
+        <span class="f-go">Başla →</span>
+      </a>
+    </section>
+
+    <section class="card rules">
+      <span class="r-emoji">📌</span>
+      <div>
+        <h3>Kurallar</h3>
+        <ul>
+          <li>Bu sitede <b>gerçek hesabını veya şifreni</b> asla kullanma.</li>
+          <li>SınıfNet, Deniz ve hacker tamamen <b>kurmaca</b>. Demo hesap: <code>ogrenci</code> / <code>kedi123</code></li>
+          <li>Yazdığın hiçbir şey internete gönderilmez.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">CEIT207 · Eğitim amaçlı simülasyon</footer>
+</body>
+</html>
