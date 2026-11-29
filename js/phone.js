@@ -602,6 +602,7 @@
         }).join('');
         return `
           <div class="msg">
+            <div class="msg-bar"><button class="sn-icon-btn" data-action="home" data-guide="msg-home">‹ Ana ekran</button><span class="sn-bar-sp"></span></div>
             <div class="msg-title">Mesajlar</div>
             ${items || '<div class="msg-empty">Henüz mesaj yok 📭</div>'}
           </div>`;
