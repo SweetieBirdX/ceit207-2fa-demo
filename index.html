@@ -1,88 +1,88 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2FA Atölyesi</title>
+  <title>2FA Workshop</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="index.html">🔐 2FA Atölyesi</a>
-      <nav class="nav" aria-label="Ana menü">
-        <a href="index.html" aria-current="page">Ana Sayfa</a>
-        <a href="sifre.html">🔑 Şifre Kontrol</a>
-        <a href="simulasyon.html">📱 2FA Simülasyonu</a>
-        <a href="senaryolar.html">🧩 Senaryolar</a>
+      <a class="brand" href="index.html">🔐 2FA Workshop</a>
+      <nav class="nav" aria-label="Main menu">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="password.html">🔑 Password Check</a>
+        <a href="simulation.html">📱 2FA Simulation</a>
+        <a href="scenarios.html">🧩 Scenarios</a>
       </nav>
     </div>
   </header>
-  <div class="sim-strip">⚠️ Bu bir simülasyondur. Gerçek hesabını veya şifreni kullanma. Hiçbir bilgi internete gönderilmez.</div>
+  <div class="sim-strip">⚠️ This is a simulation. Don't use your real account or password. Nothing is sent to the internet.</div>
 
   <main class="container">
     <section class="hero">
       <div>
-        <span class="eyebrow">CEIT207 · Dijital güvenlik</span>
-        <h1>Hesabını <span class="hl">iki kilitle</span> koru! 🔐</h1>
-        <p><b>İki adımlı doğrulama (2FA)</b>, hesabına girerken şifrenden sonra telefonuna gelen bir kodu da sorar. Şifren çalınsa bile kod sende olduğu için kimse giremez.</p>
+        <span class="eyebrow">CEIT207 · Digital safety</span>
+        <h1>Protect your account with <span class="hl">two locks</span>! 🔐</h1>
+        <p><b>Two-step verification (2FA)</b> is a second lock for your account. When you log in, it asks for your password and then for a code that comes to your phone. Even if someone steals your password, they can't get in, because the code is on your phone.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="simulasyon.html">▶ Simülasyonu başlat</a>
-          <a class="btn btn-lg" href="sifre.html">🔑 Şifreni test et</a>
+          <a class="btn btn-primary btn-lg" href="simulation.html">▶ Start the simulation</a>
+          <a class="btn btn-lg" href="password.html">🔑 Test a password</a>
         </div>
       </div>
-      <div class="locks" aria-label="2FA: şifre artı telefona gelen kod">
+      <div class="locks" aria-label="2FA: password plus a code on your phone">
         <div class="lock-card">
-          <div class="lock-step">1. kilit</div>
+          <div class="lock-step">Lock 1</div>
           <div class="lock-emoji">🔑</div>
-          <b>Şifre</b>
-          <small>Bildiğin bir şey</small>
+          <b>Password</b>
+          <small>Something you know</small>
         </div>
         <div class="plus">+</div>
         <div class="lock-card">
-          <div class="lock-step">2. kilit</div>
+          <div class="lock-step">Lock 2</div>
           <div class="lock-emoji">📱</div>
-          <b>Telefona gelen kod</b>
-          <small>Sahip olduğun bir şey</small>
+          <b>Code on your phone</b>
+          <small>Something you have</small>
         </div>
-        <div class="equals">= 🛡️ Hacker şifreni bilse bile giremez!</div>
+        <div class="equals">= 🛡️ A hacker can't get in, even with your password!</div>
       </div>
     </section>
 
     <section class="cards">
-      <a class="card feature" href="sifre.html">
+      <a class="card feature" href="password.html">
         <div class="f-top"><span class="f-emoji">🔑</span><span class="f-num">1</span></div>
-        <h2>Şifre Kontrol</h2>
-        <p>Şifren ne kadar güçlü? Bir bilgisayar onu kaç saniyede tahmin eder? Uydurma şifrelerle dene.</p>
-        <span class="f-go">Başla →</span>
+        <h2>Password Check</h2>
+        <p>How strong is your password? How many seconds does a computer need to guess it? Try with made-up passwords.</p>
+        <span class="f-go">Start →</span>
       </a>
-      <a class="card feature" href="simulasyon.html">
+      <a class="card feature" href="simulation.html">
         <div class="f-top"><span class="f-emoji">📱</span><span class="f-num">2</span></div>
-        <h2>2FA Simülasyonu</h2>
-        <p>Demo telefonla 2FA'yı adım adım aç. Hacker şifreni çalınca 2FA kapalıyken ve açıkken ne oluyor, gör!</p>
-        <span class="f-go">Başla →</span>
+        <h2>2FA Simulation</h2>
+        <p>Turn on 2FA step by step on a demo phone. A hacker steals the password. See what happens with 2FA off and with 2FA on!</p>
+        <span class="f-go">Start →</span>
       </a>
-      <a class="card feature" href="senaryolar.html">
+      <a class="card feature" href="scenarios.html">
         <div class="f-top"><span class="f-emoji">🧩</span><span class="f-num">3</span></div>
-        <h2>Senaryolar · 4. Ders</h2>
-        <p>Kısa durumlarda doğru kararı ver, açıklamaları oku ve rozetini kazan.</p>
-        <span class="f-go">Başla →</span>
+        <h2>Scenarios · Lesson 4</h2>
+        <p>Read short stories and make the right choice. Read the explanations and win your badge.</p>
+        <span class="f-go">Start →</span>
       </a>
     </section>
 
     <section class="card rules">
       <span class="r-emoji">📌</span>
       <div>
-        <h3>Kurallar</h3>
+        <h3>Rules</h3>
         <ul>
-          <li>Bu sitede <b>gerçek hesabını veya şifreni</b> asla kullanma.</li>
-          <li>SınıfNet, Deniz ve hacker tamamen <b>kurmaca</b>. Demo hesap: <code>ogrenci</code> / <code>kedi123</code></li>
-          <li>Yazdığın hiçbir şey internete gönderilmez.</li>
+          <li><b>Never</b> use your real account or password on this site.</li>
+          <li>ClassNet, Deniz and the hacker are <b>not real</b>. Demo account: <code>student</code> / <code>kitty123</code></li>
+          <li>Nothing you type is sent to the internet.</li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">CEIT207 · Eğitim amaçlı simülasyon</footer>
+  <footer class="site-footer">CEIT207 · A simulation for learning</footer>
 </body>
 </html>

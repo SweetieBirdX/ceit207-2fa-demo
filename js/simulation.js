@@ -1,4 +1,4 @@
-/* 2FA simülasyonu: görev rehberi, hacker paneli, sekmeler ve yan yana karşılaştırma. */
+/* 2FA simulation: task guide, hacker panel, tabs and side-by-side view. */
 (function () {
   'use strict';
   const TFA = window.TFA;
@@ -23,7 +23,7 @@
 
       container.innerHTML = `
         <div class="hacker${this.auto ? ' compact' : ''}">
-          <div class="hk-head"><span class="hk-dots"><i></i><i></i><i></i></span><b>🕵️ Hacker'ın bilgisayarı</b><small>kurmaca</small></div>
+          <div class="hk-head"><span class="hk-dots"><i></i><i></i><i></i></span><b>🕵️ The hacker's computer</b><small>not real</small></div>
           <div class="hk-body"></div>
           <div class="hk-log" aria-live="polite"></div>
         </div>`;
@@ -46,7 +46,7 @@
         this.bus.on('phishChoice', (d) => this._onPhishChoice(d)),
         this.bus.on('guideStep', () => this.render()),
       ];
-      this.logLine('$ hedef: @ogrenci (Deniz)', 'dim');
+      this.logLine('$ target: @student (Deniz)', 'dim');
       this.render();
     }
 
@@ -77,8 +77,8 @@
     leak() {
       if (this.state !== 'idle') return;
       this.state = 'leaked';
-      this.logLine('> haber: "SınıfNet şifreleri sızdı"', 'dim');
-      this.logLine('> listede aranıyor: ogrenci ... BULUNDU ✔', 'ok');
+      this.logLine('> news: "ClassNet passwords leaked"', 'dim');
+      this.logLine('> searching the list: student ... FOUND ✔', 'ok');
       this.render();
       this.bus.emit('leak', {});
     }
@@ -88,7 +88,7 @@
       this.state = 'typing';
       this.typed = { u: '', p: '' };
       this.render();
-      const fields = [['u', 'ogrenci'], ['p', 'kedi123']];
+      const fields = [['u', 'student'], ['p', 'kitty123']];
       for (const [f, value] of fields) {
         for (const ch of value) {
           await this.sleep(this.auto ? 70 : 110);
@@ -100,18 +100,18 @@
       }
       await this.sleep(500);
       if (this.dead) return;
-      this.logLine('> sinifnet.com/giris → ogrenci / kedi123');
-      const r = this.server.login('hacker', 'ogrenci', 'kedi123');
+      this.logLine('> classnet.com/login → student / kitty123');
+      const r = this.server.login('hacker', 'student', 'kitty123');
       if (!r.needCode) {
         this.state = 'in';
-        this.logLine('> GİRİŞ BAŞARILI 😈 sadece şifre yetti', 'ok');
+        this.logLine('> LOGGED IN 😈 the password was enough', 'ok');
         this.render();
         return;
       }
       this.state = 'code';
       this.tries = [];
-      this.logLine('> şifre doğru ✔', 'ok');
-      this.logLine('> ⛔ doğrulama kodu isteniyor!', 'err');
+      this.logLine('> password correct ✔', 'ok');
+      this.logLine('> ⛔ it asks for a code!', 'err');
       this.render();
       await this._guess();
     }
@@ -124,12 +124,12 @@
         if (p && p.code === g) g = '999999';
         this.server.verify('hacker', g);
         this.tries.push(g);
-        this.logLine(`> kod deneniyor: ${g} ✖ yanlış`, 'err');
+        this.logLine(`> trying code: ${g} ✖ wrong`, 'err');
         this.render();
       }
       await this.sleep(700);
       if (this.dead) return;
-      this.logLine("> kod Deniz'in telefonunda. giriş yok ✖", 'err');
+      this.logLine("> the code is on Deniz's phone. no login ✖", 'err');
       this.state = this.auto ? 'blocked' : 'stuck';
       this.render();
       this.bus.emit('hackerStuck', {});
@@ -137,9 +137,9 @@
 
     post() {
       if (this.state !== 'in') return;
-      this.server.addPost('hacker', 'Yarın okul tatilmiş!!! Kimse gelmesin 🎉🎉🎉');
+      this.server.addPost('hacker', 'No school tomorrow!!! Nobody come 🎉🎉🎉');
       this.state = 'posted';
-      this.logLine('> Deniz adına gönderi paylaşıldı 😈', 'ok');
+      this.logLine('> posted as Deniz 😈', 'ok');
       this.render();
     }
 
@@ -151,14 +151,14 @@
         unknown: true,
         phish: true,
         guide: 'notif-phish',
-        text: 'Merhaba! Ben SınıfNet Destek ekibinden Ali 👋 Hesabında bir sorun var ve 10 dakika içinde KAPANACAK 😟 Kapanmaması için az önce telefonuna gelen 6 haneli kodu hemen bana yaz.',
+        text: 'Hi! I\'m Ali from the ClassNet Support team 👋 There is a problem with your account. It will CLOSE in 10 minutes 😟 To stop this, send me the 6-digit code from your phone now.',
         choices: [
-          { id: 'share', label: '📤 Kodu gönder', cls: 'red' },
-          { id: 'refuse', label: '🚫 Gönderme, numarayı engelle', cls: 'green' },
+          { id: 'share', label: '📤 Send the code', cls: 'red' },
+          { id: 'refuse', label: '🚫 Don\'t send it, block the number', cls: 'green' },
         ],
       });
       this.state = 'waiting';
-      this.logLine('> sahte "SınıfNet Destek" mesajı gönderildi...', 'dim');
+      this.logLine('> fake "ClassNet Support" message sent...', 'dim');
       this.render();
       this.bus.emit('phishSent', {});
     }
@@ -167,20 +167,20 @@
       if (this.state !== 'waiting') return;
       if (!d.share) {
         this.state = 'blocked';
-        this.logLine('> numara engellendi. kod alınamadı ✖', 'err');
+        this.logLine('> number blocked. no code ✖', 'err');
         this.render();
         this.bus.emit('phishResult', { shared: false });
         return;
       }
       this.state = 'entering';
-      this.logLine(`> gelen kod: ${d.code}`, 'ok');
+      this.logLine(`> got the code: ${d.code}`, 'ok');
       this.render();
       await this.sleep(900);
       if (this.dead) return;
       const r = this.server.verify('hacker', d.code);
       if (!r.ok) this.server.forceLogin('hacker');
       this.state = 'won';
-      this.logLine('> GİRİŞ BAŞARILI 😈 kodu kendisi verdi!', 'ok');
+      this.logLine('> LOGGED IN 😈 Deniz gave the code!', 'ok');
       this.render();
       this.bus.emit('phishResult', { shared: true });
     }
@@ -189,10 +189,10 @@
       if (this.state !== 'won') return;
       this.server.logout('hacker');
       this.phone.resetPhish();
-      this.logLine('> tekrar deniyor...', 'dim');
+      this.logLine('> trying again...', 'dim');
       this.state = 'stuck';
       this.tries = [];
-      this.server.login('hacker', 'ogrenci', 'kedi123');
+      this.server.login('hacker', 'student', 'kitty123');
       this.render();
       this.bus.emit('phishRetry', {});
     }
@@ -219,7 +219,7 @@
       if (this.auto) return '';
       const ok = this.canAct(action);
       return `<button class="btn ${cls || 'btn-hk'}" data-hk="${action}" data-guide="${guide}"${ok ? '' : ' disabled'}>${label}</button>` +
-        (ok ? '' : '<p class="hk-wait">⏳ Önce soldaki görevi tamamla.</p>');
+        (ok ? '' : '<p class="hk-wait">⏳ First, finish the task on the left.</p>');
     }
 
     say(html) {
@@ -227,71 +227,71 @@
     }
 
     browser(inner) {
-      return `<div class="hk-browser"><div class="hk-url">🔒 sinifnet.com/giris</div><div class="hk-form">${inner}</div></div>`;
+      return `<div class="hk-browser"><div class="hk-url">🔒 classnet.com/login</div><div class="hk-form">${inner}</div></div>`;
     }
 
     _fields() {
       return `
-        <div class="hk-field"><span class="hk-lbl">Kullanıcı adı</span><span data-f="u">${esc(this.typed.u)}</span></div>
-        <div class="hk-field"><span class="hk-lbl">Şifre</span><span data-f="p">${esc(this.typed.p)}</span></div>
-        <div class="hk-fake-btn">Giriş Yap</div>`;
+        <div class="hk-field"><span class="hk-lbl">Username</span><span data-f="u">${esc(this.typed.u)}</span></div>
+        <div class="hk-field"><span class="hk-lbl">Password</span><span data-f="p">${esc(this.typed.p)}</span></div>
+        <div class="hk-fake-btn">Log in</div>`;
     }
 
     _codeBox() {
-      return this.browser(`<div class="hk-2fa">🔐 <b>Doğrulama kodu gerekli</b><small>Telefona gönderilen 6 haneli kodu gir</small><div class="hk-tries">${this.tries.map((t) => `<span>${t} ✖</span>`).join('')}</div></div>`);
+      return this.browser(`<div class="hk-2fa">🔐 <b>Code needed</b><small>Enter the 6-digit code we sent to the phone</small><div class="hk-tries">${this.tries.map((t) => `<span>${t} ✖</span>`).join('')}</div></div>`);
     }
 
     render() {
       if (this.dead) return;
       let h = '';
-      const inside = this.browser('<div class="hk-in">✅ Hoş geldin, <b>Deniz</b> 🦊</div>');
+      const inside = this.browser('<div class="hk-in">✅ Welcome, <b>Deniz</b> 🦊</div>');
       switch (this.state) {
         case 'idle':
-          h = this.say("Deniz'in hesabına girmek istiyorum ama şifresini bilmiyorum... Belki bir yerden sızar 🤔") +
-            this.btn('leak', '📰 Şifre sızıntısını başlat', 'leak-btn');
+          h = this.say("I want to get into Deniz's account, but I don't know the password... Maybe it will leak somewhere 🤔") +
+            this.btn('leak', '📰 Start the password leak', 'leak-btn');
           break;
         case 'leaked':
-          h = `<div class="hk-news"><small>Son dakika · kurmaca haber</small><b>SınıfNet'in şifre listesi internete sızdı! 🚨</b></div>
-            <div class="hk-leak" aria-label="Sızan şifre listesi">
+          h = `<div class="hk-news"><small>Breaking news · not real</small><b>ClassNet's password list is on the internet! 🚨</b></div>
+            <div class="hk-leak" aria-label="Leaked password list">
               <div>ayse.07 : 123456</div><div>mert_k : qwerty</div>
-              <div class="me">ogrenci : kedi123 ◀</div>
-              <div>zeynep : zeynep2012</div><div class="dim">... ve 4.218 kişi daha</div>
+              <div class="me">student : kitty123 ◀</div>
+              <div>zeynep : zeynep2012</div><div class="dim">... and 4,218 more people</div>
             </div>` +
-            this.say("Buldum! Deniz'in şifresi <b>kedi123</b> 😈") +
-            this.btn('login', '▶ Hacker giriş yapsın', 'hacker-login-btn');
+            this.say("Found it! Deniz's password is <b>kitty123</b> 😈") +
+            this.btn('login', '▶ Let the hacker log in', 'hacker-login-btn');
           break;
         case 'typing':
-          h = this.browser(this._fields()) + this.say('Çalıntı şifreyi yazıyorum... ⌨️');
+          h = this.browser(this._fields()) + this.say('I\'m typing the stolen password... ⌨️');
           break;
         case 'in':
-          h = inside + this.say('İçerideyim! Sadece şifre yetti 😈 Şimdi Deniz adına bir şey paylaşayım...') +
-            this.btn('post', '📝 Deniz adına paylaş', 'hacker-post-btn');
+          h = inside + this.say('I\'m in! The password was enough 😈 Now I\'ll post something as Deniz...') +
+            this.btn('post', '📝 Post as Deniz', 'hacker-post-btn');
           break;
         case 'posted':
-          h = inside + `<div class="hk-result won">❌ Hesap ele geçirildi!<small>Hacker senin adına paylaşım yaptı. Mesajlarını okuyabilir, şifreni değiştirip seni hesabından atabilir.</small></div>`;
+          h = inside + `<div class="hk-result won">❌ The hacker got into the account!<small>The hacker posted as you. They can read your messages, change your password and lock you out.</small></div>`;
           break;
         case 'code':
-          h = this._codeBox() + this.say('Ne? Bir de kod mu istiyor? Tahmin etmeyi deneyeyim... 🤨');
+          h = this._codeBox() + this.say('What? It wants a code too? Let me try to guess it... 🤨');
           break;
         case 'stuck':
           h = this._codeBox() +
-            this.say("Kod Deniz'in telefonuna gitti, bende değil! 😤 Ama bir fikrim var: ona <b>sahte bir mesaj</b> atıp kodu isteyeyim...") +
-            this.btn('phish', "😈 Hacker'ın hilesini başlat", 'phish-btn');
+            this.say("The code went to Deniz's phone, not to me! 😤 But I have an idea: I'll send a <b>fake message</b> and ask for the code...") +
+            this.btn('phish', "😈 Start the hacker's trick", 'phish-btn');
           break;
         case 'waiting':
-          h = this._codeBox() + this.say('⏳ Bakalım Deniz kodu bana gönderecek mi...?') +
-            "<p class=\"hk-hint\">👉 Deniz'in telefonundaki <b>Mesajlar</b>'a bak.</p>";
+          h = this._codeBox() + this.say('⏳ Will Deniz send me the code...?') +
+            "<p class=\"hk-hint\">👉 Look at <b>Messages</b> on Deniz's phone.</p>";
           break;
         case 'entering':
-          h = this._codeBox() + this.say('Kod geldi! Hemen giriyorum... 😈');
+          h = this._codeBox() + this.say('I got the code! Logging in now... 😈');
           break;
         case 'won':
-          h = inside + `<div class="hk-result won">❌ Hesap ele geçirildi!<small>Kodu paylaşınca 2FA da koruyamaz. Gerçek şirketler kodunu asla istemez.</small></div>` +
-            this.btn('retry', '↩ Bu adımı tekrar dene', 'retry-btn', 'btn-hk-light');
+          h = inside + `<div class="hk-result won">❌ The hacker got into the account!<small>If you share the code, 2FA can't protect you. Real companies never ask for your code.</small></div>` +
+            this.btn('retry', '↩ Try this step again', 'retry-btn', 'btn-hk-light');
           break;
         case 'blocked':
-          h = this._codeBox() + `<div class="hk-result blocked">✅ Giriş engellendi!<small>Hacker şifreni biliyordu ama kod olmadan giremedi.</small></div>` +
-            this.say('Of! 2FA beni durdurdu 😩');
+          h = this._codeBox() + `<div class="hk-result blocked">✅ Login blocked!<small>The hacker knew your password but couldn't get in without the code.</small></div>` +
+            this.say('Oh no! 2FA stopped me 😩');
           break;
         default:
           break;
@@ -394,7 +394,7 @@
       const items = work.map((st, idx) => {
         if (foldUntil > 1 && idx < foldUntil) {
           return idx === 0
-            ? `<li class="step done"><span class="num">✓</span><span>${foldUntil} görev tamamlandı</span></li>`
+            ? `<li class="step done"><span class="num">✓</span><span>${foldUntil} tasks done</span></li>`
             : '';
         }
         const done = idx < this.i || (idx === this.i && this.flash);
@@ -413,9 +413,9 @@
       }
       this.el.innerHTML = `
         <div class="guide">
-          <div class="guide-head"><h3>🧭 Görevler</h3><button class="btn btn-sm" data-gaction="reset" title="Bu sahneyi sıfırla">↺ Baştan başla</button></div>
+          <div class="guide-head"><h3>🧭 Tasks</h3><button class="btn btn-sm" data-gaction="reset" title="Reset this scene">↺ Start again</button></div>
           <div class="guide-progress"><span style="width:${pct}%"></span></div>
-          <div class="guide-count">${doneCount} / ${work.length} görev tamam${this.flash ? ' · Harika! 🎉' : ''}</div>
+          <div class="guide-count">${doneCount} / ${work.length} tasks done${this.flash ? ' · Great! 🎉' : ''}</div>
           <ol class="steps">${items}</ol>
           ${this.note ? `<div class="guide-note">${this.note}</div>` : ''}
           ${lesson}
@@ -427,19 +427,19 @@
   /* =====================================================================
    * Step definitions
    * ===================================================================== */
-  const DEMO = '<code>ogrenci</code> / <code>kedi123</code>';
+  const DEMO = '<code>student</code> / <code>kitty123</code>';
 
   function commonStart(phone) {
     return [
       {
-        title: 'SınıfNet uygulamasını aç',
-        text: 'Telefonun ana ekranındaki <b>🎒 SınıfNet</b> simgesine tıkla.',
+        title: 'Open the ClassNet app',
+        text: 'Click the <b>🎒 ClassNet</b> icon on the phone\'s home screen.',
         target: 'icon-sinifnet',
         waitFor: (e, d) => e === 'appOpened' && d.app === 'sinifnet',
       },
       {
-        title: 'Şifrenle giriş yap',
-        text: `Kullanıcı adı ve şifre: ${DEMO}<br>Sonra <b>Giriş Yap</b>'a bas.`,
+        title: 'Log in with your password',
+        text: `Username and password: ${DEMO}<br>Then click <b>Log in</b>.`,
         target: ['icon-sinifnet', 'login-btn'],
         waitFor: (e, d) => e === 'login' && d.device === 'phone',
         skipIf: () => !!phone.server.sessions.phone,
@@ -449,8 +449,8 @@
 
   function leakStep() {
     return {
-      title: 'Şifre sızıntısı olsun',
-      text: "Kötü haber: SınıfNet'in şifre listesi çalındı! Sağdaki hacker panelinde <b>📰 Şifre sızıntısını başlat</b>'a bas.",
+      title: 'The password leak',
+      text: "Bad news: someone stole ClassNet's password list! In the hacker panel on the right, click <b>📰 Start the password leak</b>.",
       target: 'leak-btn',
       allow: ['leak'],
       waitFor: (e) => e === 'leak',
@@ -461,15 +461,15 @@
     return commonStart(phone).concat([
       leakStep(),
       {
-        title: 'Hacker giriş yapmayı denesin',
-        text: "Hacker listede senin şifreni buldu. <b>▶ Hacker giriş yapsın</b>'a bas ve izle.",
+        title: 'The hacker tries to log in',
+        text: "The hacker found your password in the list. Click <b>▶ Let the hacker log in</b> and watch.",
         target: 'hacker-login-btn',
         allow: ['login'],
         waitFor: (e, d) => e === 'login' && d.device === 'hacker',
       },
       {
-        title: 'Hacker ne yapabilir?',
-        text: "Hacker içeride 😱 Telefonundaki uyarıyı oku. Sonra <b>📝 Deniz adına paylaş</b>'a bas ve SınıfNet akışına bak.",
+        title: 'What can the hacker do?',
+        text: "The hacker is in 😱 Read the warning on your phone. Then click <b>📝 Post as Deniz</b> and look at the ClassNet feed.",
         target: 'hacker-post-btn',
         allow: ['post'],
         waitFor: (e, d) => e === 'post' && d.device === 'hacker',
@@ -477,9 +477,9 @@
       {
         final: true,
         emoji: '🔓',
-        title: 'Sadece şifre yetmez!',
-        html: '<p>Hacker yalnızca <b>şifreni</b> bildiği için hesabına girdi. Uyarı bildirimi geldiğinde iş işten geçmişti.</p><p>Şimdi aynı saldırıyı <b>2FA açıkken</b> deneyelim.</p>',
-        actions: [{ label: '🔐 2FA Açık sekmesine geç →', tab: 'acik' }],
+        title: 'A password alone is not enough!',
+        html: '<p>The hacker only knew your <b>password</b>, and that was enough to get in. When the warning came, it was too late.</p><p>Now let\'s try the same attack with <b>2FA on</b>.</p>',
+        actions: [{ label: '🔐 Go to the 2FA On tab →', tab: 'on' }],
       },
     ]);
   }
@@ -488,95 +488,95 @@
     const srv = phone.server;
     return commonStart(phone).concat([
       {
-        title: "Ayarlar'a gir",
-        text: "Sağ üstteki <b>⚙️ Ayarlar</b> düğmesine bas.",
+        title: 'Open Settings',
+        text: 'Click the <b>⚙️ Settings</b> button at the top right.',
         target: 'settings-btn',
         waitFor: (e, d) => e === 'screen' && d.screen === 'settings',
         skipIf: () => phone.state.app === 'sinifnet' && phone.state.sn === 'settings',
       },
       {
-        title: "2FA'yı aç",
-        text: "<b>İki adımlı doğrulama</b> anahtarına bas, sonra <b>📩 Kod gönder</b>'e bas.",
+        title: 'Turn on 2FA',
+        text: 'Click the <b>Two-step verification</b> switch. Then click <b>📩 Send code</b>.',
         target: ['toggle-2fa', 'setup-send'],
         waitFor: (e, d) => e === 'codeSent' && d.device === 'setup',
       },
       {
-        title: 'SMS kodunu gir',
-        text: "Telefonun üstüne bir <b>SMS bildirimi</b> geldi 📩 Kaybolmuyor, sabit kalıyor 📌<br>İçindeki <b>6 haneli kodu</b> kutulara yaz ve <b>Doğrula</b>'ya bas.",
+        title: 'Type the SMS code',
+        text: 'An <b>SMS notification</b> came to the top of the phone 📩 It stays there 📌<br>Type the <b>6-digit code</b> in the boxes and click <b>Check code</b>.',
         target: ['notif-code', 'code-boxes'],
         waitFor: (e) => e === 'twoFAEnabled',
       },
       {
-        title: 'Çıkış yap',
-        text: "2FA açıldı ✅ Şimdi nasıl çalıştığını görelim: <b>Tamam</b>'a bas, sonra <b>Çıkış yap</b>.",
+        title: 'Log out',
+        text: '2FA is on ✅ Now let\'s see how it works: click <b>OK</b>, then <b>Log out</b>.',
         target: ['setup-done-btn', 'logout-btn', 'settings-btn'],
         waitFor: (e, d) => e === 'logout' && d.device === 'phone',
       },
       {
-        title: 'Tekrar giriş yap (şifre + kod)',
-        text: `Önce ${DEMO} ile giriş yap. Bu sefer bir de <b>telefonuna gelen kodu</b> isteyecek!`,
+        title: 'Log in again (password + code)',
+        text: `Log in with ${DEMO}. This time it will also ask for <b>the code on your phone</b>!`,
         target: ['icon-sinifnet', 'login-btn', 'notif-code', 'code-boxes'],
         waitFor: (e, d) => e === 'login' && d.device === 'phone',
         on: {
           login: (d, g) => {
             if (d.device === 'phone' && d.via === 'password') {
-              g.setNote('😮 2FA kapalıyken giriş yaptın! Ayarlar\'dan 2FA\'yı tekrar aç ya da <b>↺ Baştan başla</b>.');
+              g.setNote('😮 You logged in with 2FA off! Turn 2FA on again in Settings, or click <b>↺ Start again</b>.');
             }
           },
         },
       },
       leakStep(),
       {
-        title: 'Hacker giriş yapmayı denesin',
-        text: "Hacker şifreni biliyor. <b>▶ Hacker giriş yapsın</b>'a bas. Bakalım girebilecek mi?",
+        title: 'The hacker tries to log in',
+        text: 'The hacker knows your password. Click <b>▶ Let the hacker log in</b>. Can the hacker get in?',
         target: 'hacker-login-btn',
         allow: ['login'],
         waitFor: (e) => e === 'hackerStuck',
         on: {
           login: (d, g) => {
             if (d.device === 'hacker' && !srv.twoFA) {
-              g.setNote('😱 2FA kapalı olduğu için hacker girdi! <b>↺ Baştan başla</b> ile tekrar dene ve 2FA\'yı açık bırak.');
+              g.setNote('😱 2FA was off, so the hacker got in! Click <b>↺ Start again</b> and keep 2FA on this time.');
             }
           },
         },
       },
       {
-        title: "Hacker'ın hilesi",
-        text: "Hacker takıldı! 🛑 Telefonuna gelen <b>kırmızı uyarıyı</b> oku. Hacker şimdi seni kandırmaya çalışacak: <b>😈 Hacker'ın hilesini başlat</b>'a bas.",
+        title: "The hacker's trick",
+        text: "The hacker is stuck! 🛑 Read the <b>red warning</b> on your phone. Now the hacker will try to trick you: click <b>😈 Start the hacker's trick</b>.",
         target: ['notif-alert', 'phish-btn'],
         allow: ['phish'],
         waitFor: (e) => e === 'phishSent',
       },
       {
-        title: 'Ne yapacaksın?',
-        text: 'Bilinmeyen bir numaradan mesaj geldi. <b>Mesajlar</b>\'da oku ve karar ver: kodu gönderecek misin?',
+        title: 'What will you do?',
+        text: 'A message came from an unknown number. Read it in <b>Messages</b> and decide: will you send the code?',
         target: ['notif-phish', 'icon-messages', 'thread-phish', 'phish-btn', 'retry-btn'],
         allow: ['retry', 'phish'],
         waitFor: (e, d) => e === 'phishResult' && !d.shared,
         on: {
           phishResult: (d, g) => {
             if (d.shared) {
-              g.setNote("😱 <b>Kodu paylaştın ve hacker girdi!</b> 2FA'nın gücü, kodun sadece <b>sende</b> kalmasından gelir. Gerçek şirketler kodunu asla istemez. Hacker panelinde <b>↩ Bu adımı tekrar dene</b>'ye bas.");
+              g.setNote("😱 <b>You shared the code and the hacker got in!</b> 2FA only works if the code stays <b>with you</b>. Real companies never ask for your code. In the hacker panel, click <b>↩ Try this step again</b>.");
             }
           },
-          phishRetry: (d, g) => g.setNote("🔁 Hacker tekrar deniyor. <b>😈 Hacker'ın hilesini başlat</b>'a bas ve bu sefer doğru kararı ver!"),
+          phishRetry: (d, g) => g.setNote("🔁 The hacker is trying again. Click <b>😈 Start the hacker's trick</b> and make the right choice this time!"),
           phishSent: (d, g) => g.setNote(''),
         },
       },
       {
         final: true,
         emoji: '🛡️',
-        title: '2FA seni korudu!',
-        html: `<p>Hacker şifreni biliyordu ama <b>telefonundaki kod</b> olmadan giremedi.</p>
+        title: '2FA protected you!',
+        html: `<p>The hacker knew your password but couldn't get in without <b>the code on your phone</b>.</p>
           <ul>
-            <li>🔑 Şifre = <b>bildiğin</b> bir şey</li>
-            <li>📱 Kod = <b>sahip olduğun</b> bir şey</li>
-            <li>🤐 Kodu <b>asla</b> kimseyle paylaşma</li>
-            <li>📩 Beklemediğin bir kod gelirse şifreni değiştir</li>
+            <li>🔑 Password = something you <b>know</b></li>
+            <li>📱 Code = something you <b>have</b></li>
+            <li>🤐 <b>Never</b> share the code with anyone</li>
+            <li>📩 If a code comes and you didn't ask for it, change your password</li>
           </ul>`,
         actions: [
-          { label: '⚖️ Yan yana karşılaştır →', tab: 'yanyana' },
-          { label: '🧩 Senaryolara geç', href: 'senaryolar.html' },
+          { label: '⚖️ Compare side by side →', tab: 'compare' },
+          { label: '🧩 Go to the scenarios', href: 'scenarios.html' },
         ],
       },
     ]);
@@ -586,9 +586,9 @@
    * Scenes
    * ===================================================================== */
   const INTRO = {
-    kapali: "<b>Deniz</b>'in SınıfNet hesabında sadece <b>şifre</b> var. Soldaki görevleri sırayla yap ve şifre çalınınca ne olduğunu gör.",
-    acik: "Bu sefer Deniz hesabında <b>2FA'yı açacak</b>. Aynı hacker, aynı çalıntı şifre... Sonuç değişecek mi?",
-    yanyana: 'Aynı hacker, aynı çalıntı şifre, iki hesap. Tek fark: sağdaki hesapta <b>2FA açık</b>. Butona bas ve izle!',
+    off: "<b>Deniz</b>'s ClassNet account has only a <b>password</b>. Do the tasks on the left one by one. See what happens when someone steals the password.",
+    on: "This time Deniz will <b>turn on 2FA</b>. Same hacker, same stolen password... Will the result change?",
+    compare: 'Same hacker, same stolen password, two accounts. Only one difference: the account on the right has <b>2FA on</b>. Click the button and watch!',
   };
 
   function buildScene(panel, mode, rebuild) {
@@ -596,12 +596,12 @@
       <p class="tab-intro">${INTRO[mode]}</p>
       <div class="scene">
         <aside class="scene-guide"></aside>
-        <div class="scene-phone"><div class="phone-label">📱 Deniz'in telefonu</div></div>
+        <div class="scene-phone"><div class="phone-label">📱 Deniz's phone</div></div>
         <aside class="scene-hacker"></aside>
       </div>`;
     const bus = new TFA.Emitter();
     const server = new TFA.FakeServer(bus, { twoFA: false });
-    const phone = new TFA.Phone(panel.querySelector('.scene-phone'), { server, bus, allow2FA: mode === 'acik' });
+    const phone = new TFA.Phone(panel.querySelector('.scene-phone'), { server, bus, allow2FA: mode === 'on' });
     let guide = null;
     const hacker = new HackerPanel(panel.querySelector('.scene-hacker'), {
       server, bus, phone,
@@ -610,7 +610,7 @@
     guide = new Guide(panel.querySelector('.scene-guide'), {
       bus,
       root: panel,
-      steps: mode === 'kapali' ? stepsOff(phone) : stepsOn(phone),
+      steps: mode === 'off' ? stepsOff(phone) : stepsOn(phone),
       onReset: rebuild,
     });
     return {
@@ -624,19 +624,19 @@
 
   function buildCompare(panel, rebuild) {
     panel.innerHTML = `
-      <p class="tab-intro">${INTRO.yanyana}</p>
+      <p class="tab-intro">${INTRO.compare}</p>
       <div class="compare-controls">
-        <button class="btn btn-primary btn-lg" data-c="attack">🕵️ Hacker saldırısını başlat</button>
-        <button class="btn btn-lg" data-c="reset">↺ Sıfırla</button>
+        <button class="btn btn-primary btn-lg" data-c="attack">🕵️ Start the hacker attack</button>
+        <button class="btn btn-lg" data-c="reset">↺ Reset</button>
       </div>
       <div class="compare">
         <section class="compare-col off">
-          <span class="pill bad">🔓 2FA KAPALI · sadece şifre</span>
+          <span class="pill bad">🔓 2FA OFF · password only</span>
           <div class="compare-result" hidden></div>
           <div class="compare-row"><div class="c-phone"></div><div class="c-hacker"></div></div>
         </section>
         <section class="compare-col on">
-          <span class="pill good">🔐 2FA AÇIK · şifre + SMS kodu</span>
+          <span class="pill good">🔐 2FA ON · password + SMS code</span>
           <div class="compare-result" hidden></div>
           <div class="compare-row"><div class="c-phone"></div><div class="c-hacker"></div></div>
         </section>
@@ -658,7 +658,7 @@
       if (!b) return;
       if (b.dataset.c === 'reset') { rebuild(); return; }
       attackBtn.disabled = true;
-      attackBtn.textContent = '⏳ Saldırı sürüyor...';
+      attackBtn.textContent = '⏳ Attack in progress...';
       const results = await Promise.all(sides.map((s) => s.hacker.attack()));
       if (results.some((r) => r === null)) return; // scene was reset meanwhile
       sides.forEach((s, i) => {
@@ -666,16 +666,16 @@
         box.hidden = false;
         if (results[i] === 'won') {
           box.className = 'compare-result bad';
-          box.innerHTML = '❌ Hesap ele geçirildi!<small>Şifre çalınınca hacker doğrudan içeri girdi.</small>';
+          box.innerHTML = '❌ The hacker got into the account!<small>The password was stolen, so the hacker walked right in.</small>';
         } else {
           box.className = 'compare-result good';
-          box.innerHTML = "✅ Giriş engellendi!<small>Şifre çalındı ama kod Deniz'in telefonunda kaldı.</small>";
+          box.innerHTML = "✅ Login blocked!<small>The password was stolen, but the code stayed on Deniz's phone.</small>";
         }
       });
       const sum = panel.querySelector('.compare-summary');
       sum.hidden = false;
-      sum.innerHTML = '🔑 Şifre + 📱 telefona gelen kod = <b>iki kilit</b>. Hacker birini kırsa bile ikincisine takılır!';
-      attackBtn.textContent = '✔ Saldırı bitti';
+      sum.innerHTML = '🔑 Password + 📱 code on your phone = <b>two locks</b>. The hacker may break one, but gets stuck at the second!';
+      attackBtn.textContent = '✔ Attack finished';
     };
     panel.addEventListener('click', onClick);
 
@@ -690,7 +690,7 @@
   /* =====================================================================
    * Tabs
    * ===================================================================== */
-  const TABS = ['kapali', 'acik', 'yanyana'];
+  const TABS = ['off', 'on', 'compare'];
   const scenes = {};
 
   function create(name) {
@@ -699,11 +699,11 @@
       if (scenes[name]) scenes[name].destroy();
       scenes[name] = create(name);
     };
-    return name === 'yanyana' ? buildCompare(panel, rebuild) : buildScene(panel, name, rebuild);
+    return name === 'compare' ? buildCompare(panel, rebuild) : buildScene(panel, name, rebuild);
   }
 
   function showTab(name) {
-    if (!TABS.includes(name)) name = 'kapali';
+    if (!TABS.includes(name)) name = 'off';
     document.querySelectorAll('.tab').forEach((t) => {
       const on = t.dataset.tab === name;
       t.setAttribute('aria-selected', String(on));

@@ -54,7 +54,7 @@
   }
 
   function timeNow() {
-    return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   }
 
   TFA.Emitter = Emitter;

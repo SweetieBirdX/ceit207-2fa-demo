@@ -1,10 +1,10 @@
-/* Demo telefon: ana ekran, SınıfNet uygulaması, Mesajlar ve üstten gelen bildirimler. */
+/* Demo phone: home screen, ClassNet app, Messages and notifications from the top. */
 (function () {
   'use strict';
   const TFA = window.TFA;
   const esc = TFA.esc;
 
-  const SN_SENDER = 'SınıfNet';
+  const SN_SENDER = 'ClassNet';
   const MAX_NOTIFS = 2;
 
   function withCode(text, code, cls) {
@@ -37,7 +37,7 @@
             <div class="ph-status"><span class="ph-time"></span><span class="ph-island"></span><span class="ph-icons">📶 🔋</span></div>
             <div class="ph-notifs" aria-live="polite"></div>
             <div class="ph-view"></div>
-            <button class="ph-homebar" data-action="home" aria-label="Ana ekrana dön" title="Ana ekrana dön"></button>
+            <button class="ph-homebar" data-action="home" aria-label="Go to home screen" title="Go to home screen"></button>
             <div class="ph-toast" role="status"></div>
           </div>
         </div>`;
@@ -63,9 +63,9 @@
           this.notify({
             icon: '🎒',
             color: '#c7d2fe',
-            app: 'SınıfNet',
-            title: '⚠️ Yeni cihazdan giriş!',
-            body: 'Hesabına bilinmeyen bir Windows bilgisayardan giriş yapıldı. Bu sen değil misin?',
+            app: 'ClassNet',
+            title: '⚠️ New login!',
+            body: 'Someone logged in to your account from an unknown Windows computer. Was this you?',
             sticky: true,
             alert: true,
             key: 'hacker-login',
@@ -108,7 +108,7 @@
       this.bus.emit('threadOpened', { from });
     }
 
-    /** Skip straight into a logged-in SınıfNet feed (used by the side-by-side view). */
+    /** Skip straight into a logged-in ClassNet feed (used by the side-by-side view). */
     autoLogin() {
       this.server.sessions.phone = true;
       this.state.app = 'sinifnet';
@@ -116,7 +116,7 @@
       this.render();
     }
 
-    /** Incoming SMS: stored in Mesajlar and shown as a notification. */
+    /** Incoming SMS: stored in Messages and shown as a notification. */
     receiveSms(msg) {
       const m = Object.assign({ id: ++this.seq, time: TFA.timeNow(), read: false }, msg);
       m.thread = m.from;
@@ -126,7 +126,7 @@
       this.notify({
         icon: '💬',
         color: '#bbf7d0',
-        app: 'Mesajlar',
+        app: 'Messages',
         title: m.from,
         body: m.text,
         code: m.code,
@@ -181,7 +181,7 @@
         this.receiveSms({
           from: SN_SENDER,
           avatar: '🎒',
-          text: `SınıfNet doğrulama kodun: ${d.code}. Bu kodu kimseyle paylaşma! ${mins} dakika geçerli.`,
+          text: `Your ClassNet code is ${d.code}. Never share this code with anyone! It works for ${mins} ${mins === 1 ? 'minute' : 'minutes'}.`,
           code: d.code,
           key: d.device,
           guide: 'notif-code',
@@ -190,7 +190,7 @@
         this.receiveSms({
           from: SN_SENDER,
           avatar: '🎒',
-          text: `SınıfNet: Biri hesabına giriş yapmaya çalışıyor! Doğrulama kodu: ${d.code}. Bu sen değilsen kodu KİMSEYLE paylaşma.`,
+          text: `ClassNet: Someone is trying to log in to your account! Code: ${d.code}. If this is not you, DON'T share this code with ANYONE.`,
           code: d.code,
           key: 'hacker',
           alert: true,
@@ -246,7 +246,7 @@
       switch (a) {
         case 'home': this.goHome(); break;
         case 'open-app': this.openApp(t.dataset.app); break;
-        case 'fake-app': this.toast('Bu uygulama demoda kapalı 🙂'); break;
+        case 'fake-app': this.toast('This app does not work in the demo 🙂'); break;
         case 'notif-close':
           e.stopPropagation();
           this._removeNotif(Number(t.dataset.id));
@@ -267,7 +267,7 @@
           const key = this.state.sn === 'setup-code' ? 'setup' : 'phone';
           srv.resend(key);
           this.state.snError = '';
-          this.state.snInfo = '📩 Yeni kod gönderildi. Eski kod artık çalışmaz.';
+          this.state.snInfo = '📩 We sent a new code. The old code does not work any more.';
           this.render();
           break;
         }
@@ -278,11 +278,11 @@
         case 'sn-back': this._goSn('feed'); break;
         case 'sn-to-settings': this._goSn('settings'); break;
         case 'toggle-2fa':
-          if (!this.allow2FA) { this.toast('Bu sekmede 2FA kapalı kalıyor'); break; }
+          if (!this.allow2FA) { this.toast('2FA stays off in this tab'); break; }
           if (srv.twoFA) {
             srv.disable2FA();
             this.render();
-            this.toast('2FA kapatıldı. Hesabın artık daha az güvenli!');
+            this.toast('2FA is off now. Your account is less safe!');
           } else {
             this._goSn('setup-phone');
           }
@@ -318,7 +318,7 @@
       const p = form.elements.p.value;
       this.state.lastUser = u;
       if (!u || !p) {
-        this.state.snError = 'Kullanıcı adını ve şifreni yaz.';
+        this.state.snError = 'Type your username and password.';
         this.render();
         return;
       }
@@ -335,7 +335,7 @@
       const boxes = Array.from(this.viewEl.querySelectorAll('.code-box'));
       const code = boxes.map((b) => b.value).join('');
       if (code.length < 6) {
-        this.state.snError = 'Kodun 6 rakamını da yaz.';
+        this.state.snError = 'Type all 6 numbers of the code.';
         this.state.snInfo = '';
         this.render();
         return;
@@ -358,9 +358,9 @@
       const share = choice === 'share';
       const code = this.lastCodeFor('hacker');
       if (share) {
-        this.messages.push({ id: ++this.seq, from: m.from, thread: m.thread, out: true, read: true, text: code ? `Kod: ${code}` : 'Kod geldi ama göremiyorum', code, time: TFA.timeNow() });
+        this.messages.push({ id: ++this.seq, from: m.from, thread: m.thread, out: true, read: true, text: code ? `Code: ${code}` : 'I got a code but I can\'t see it', code, time: TFA.timeNow() });
       } else {
-        this.messages.push({ id: ++this.seq, from: m.from, thread: m.thread, sys: true, read: true, text: '🚫 Bu numarayı engelledin. Kodu kimseyle paylaşmadın 👍', time: TFA.timeNow() });
+        this.messages.push({ id: ++this.seq, from: m.from, thread: m.thread, sys: true, read: true, text: '🚫 You blocked this number. You didn\'t share the code 👍', time: TFA.timeNow() });
       }
       this.notifs = this.notifs.filter((n) => n.thread !== m.thread);
       this._renderNotifs();
@@ -390,10 +390,10 @@
     _renderNotifs() {
       this.notifEl.innerHTML = this.notifs.map((n) => `
         <div class="ph-notif${n.alert ? ' alert' : ''}${n.seen ? ' seen' : ''}" data-action="notif-open" data-id="${n.id}" role="button" tabindex="0"${n.guide ? ` data-guide="${n.guide}"` : ''}>
-          <div class="ph-notif-head"><span class="ph-notif-icon" style="background:${n.color || '#e2e8f0'}">${n.icon}</span>${esc(n.app)}<span class="ph-notif-when">şimdi${n.sticky ? ' · 📌' : ''}</span></div>
+          <div class="ph-notif-head"><span class="ph-notif-icon" style="background:${n.color || '#e2e8f0'}">${n.icon}</span>${esc(n.app)}<span class="ph-notif-when">now${n.sticky ? ' · 📌' : ''}</span></div>
           <div class="ph-notif-title">${esc(n.title)}</div>
           <div class="ph-notif-body">${withCode(n.body, n.code, 'ph-notif-code')}</div>
-          <button class="ph-notif-close" data-action="notif-close" data-id="${n.id}" aria-label="Bildirimi kapat" title="Kapat">✕</button>
+          <button class="ph-notif-close" data-action="notif-close" data-id="${n.id}" aria-label="Close notification" title="Close">✕</button>
         </div>`).join('');
       this.notifs.forEach((n) => { n.seen = true; });
       this.bus.emit('render', {});
@@ -430,10 +430,10 @@
         if (left > 0) {
           const mm = Math.floor(left / 60);
           const ss = String(left % 60).padStart(2, '0');
-          el.textContent = `⏳ Kod ${mm}:${ss} sonra geçersiz olacak`;
+          el.textContent = `⏳ This code stops working in ${mm}:${ss}`;
           el.classList.remove('expired');
         } else {
-          el.textContent = '⏰ Kodun süresi doldu. Yeni kod iste.';
+          el.textContent = '⏰ This code is too old. Ask for a new code.';
           el.classList.add('expired');
         }
       };
@@ -443,16 +443,16 @@
 
     _home() {
       const unread = this.messages.filter((m) => !m.read && !m.out && !m.sys).length;
-      const date = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
       const fake = (icon, name) => `<button class="ph-app fake" data-action="fake-app"><span class="ph-app-icon">${icon}</span>${name}</button>`;
       return `
         <div class="ph-home">
           <div class="ph-home-clock">${TFA.timeNow()}</div>
           <div class="ph-home-date">${esc(date)}</div>
           <div class="ph-apps">
-            <button class="ph-app" data-action="open-app" data-app="sinifnet" data-guide="icon-sinifnet"><span class="ph-app-icon sn-icon">🎒</span>SınıfNet</button>
-            <button class="ph-app" data-action="open-app" data-app="messages" data-guide="icon-messages"><span class="ph-app-icon msg-icon">💬${unread ? `<span class="ph-badge">${unread}</span>` : ''}</span>Mesajlar</button>
-            ${fake('📷', 'Kamera')}${fake('🎵', 'Müzik')}${fake('🗓️', 'Takvim')}${fake('🌤️', 'Hava')}${fake('🧮', 'Hesap')}${fake('🎮', 'Oyunlar')}
+            <button class="ph-app" data-action="open-app" data-app="sinifnet" data-guide="icon-sinifnet"><span class="ph-app-icon sn-icon">🎒</span>ClassNet</button>
+            <button class="ph-app" data-action="open-app" data-app="messages" data-guide="icon-messages"><span class="ph-app-icon msg-icon">💬${unread ? `<span class="ph-badge">${unread}</span>` : ''}</span>Messages</button>
+            ${fake('📷', 'Camera')}${fake('🎵', 'Music')}${fake('🗓️', 'Calendar')}${fake('🌤️', 'Weather')}${fake('🧮', 'Calculator')}${fake('🎮', 'Games')}
           </div>
         </div>`;
     }
@@ -484,38 +484,38 @@
     _snLogin() {
       return `
         <div class="sn">
-          <div class="sn-logo"><div class="sn-logo-icon">🎒</div><b>SınıfNet</b><small>Okulunun sosyal ağı</small></div>
+          <div class="sn-logo"><div class="sn-logo-icon">🎒</div><b>ClassNet</b><small>Your school's social network</small></div>
           <form data-form="login" autocomplete="off" novalidate>
-            <label>Kullanıcı adı
+            <label>Username
               <input name="u" value="${esc(this.state.lastUser)}" autocomplete="off" autocapitalize="off" spellcheck="false" data-guide="login-user">
             </label>
-            <label>Şifre
-              <span class="pw-wrap"><input name="p" autocomplete="off" autocapitalize="off" spellcheck="false" data-guide="login-pass"><button type="button" class="pw-eye" data-action="toggle-pw" aria-label="Şifreyi göster veya gizle">👁️</button></span>
+            <label>Password
+              <span class="pw-wrap"><input name="p" autocomplete="off" autocapitalize="off" spellcheck="false" data-guide="login-pass"><button type="button" class="pw-eye" data-action="toggle-pw" aria-label="Show or hide password">👁️</button></span>
             </label>
             ${this._msgBox()}
-            <button type="submit" class="ph-btn" data-guide="login-btn">Giriş Yap</button>
+            <button type="submit" class="ph-btn" data-guide="login-btn">Log in</button>
           </form>
-          <p class="sn-demo">Demo hesap: <b>ogrenci</b> · <b>kedi123</b></p>
+          <p class="sn-demo">Demo account: <b>student</b> · <b>kitty123</b></p>
         </div>`;
     }
 
     _snCode(setup) {
       const boxes = Array.from({ length: 6 }, (_, i) =>
-        `<input class="code-box" inputmode="numeric" autocomplete="off" aria-label="${i + 1}. rakam">`).join('');
+        `<input class="code-box" inputmode="numeric" autocomplete="off" aria-label="Number ${i + 1}">`).join('');
       return `
         <div class="sn">
-          ${setup ? '<div class="sn-bar"><button class="sn-icon-btn" data-action="cancel-code">‹ Geri</button><b>2FA kurulumu</b><span class="sn-bar-sp"></span></div>' : ''}
+          ${setup ? '<div class="sn-bar"><button class="sn-icon-btn" data-action="cancel-code">‹ Back</button><b>2FA setup</b><span class="sn-bar-sp"></span></div>' : ''}
           <div class="sn-head-icon">📩</div>
-          <h3>Doğrulama kodu</h3>
-          <p class="lead"><b>${esc(this.server.user.phone)}</b> numarasına 6 haneli bir kod gönderdik. Üstteki bildirime bak!</p>
+          <h3>Enter the code</h3>
+          <p class="lead">We sent a 6-digit code to <b>${esc(this.server.user.phone)}</b>. Look at the notification at the top!</p>
           <form data-form="code" autocomplete="off">
             <div class="code-boxes" data-guide="code-boxes">${boxes}</div>
             ${this._msgBox()}
-            <button type="submit" class="ph-btn" data-guide="verify-btn">Doğrula</button>
+            <button type="submit" class="ph-btn" data-guide="verify-btn">Check code</button>
           </form>
           <p class="ph-countdown"></p>
-          <button class="ph-link" data-action="resend">🔁 Kodu tekrar gönder</button>
-          ${setup ? '' : '<button class="ph-link muted" data-action="cancel-code">Vazgeç</button>'}
+          <button class="ph-link" data-action="resend">🔁 Send code again</button>
+          ${setup ? '' : '<button class="ph-link muted" data-action="cancel-code">Cancel</button>'}
         </div>`;
     }
 
@@ -526,15 +526,15 @@
         <article class="post${p.byHacker ? ' post-hacker' : ''}">
           <div class="post-head"><span class="sn-avatar sm">${p.avatar}</span><b>${esc(p.author)}</b><small>${esc(p.time)}</small></div>
           <p>${esc(p.text)}</p>
-          ${p.byHacker ? '<div class="post-warn">⚠️ Bunu sen yazmadın! Hacker senin adına paylaştı.</div>' : ''}
+          ${p.byHacker ? '<div class="post-warn">⚠️ You didn\'t write this! The hacker posted it as you.</div>' : ''}
         </article>`).join('');
       return `
         <div class="sn">
-          <div class="sn-bar"><b class="sn-bar-title">🎒 SınıfNet</b><button class="sn-icon-btn" data-action="sn-settings" data-guide="settings-btn" aria-label="Ayarlar" title="Ayarlar">⚙️ Ayarlar</button></div>
+          <div class="sn-bar"><b class="sn-bar-title">🎒 ClassNet</b><button class="sn-icon-btn" data-action="sn-settings" data-guide="settings-btn" aria-label="Settings" title="Settings">⚙️ Settings</button></div>
           <div class="sn-profile">
             <span class="sn-avatar">${u.avatar}</span>
             <div><b>${esc(u.name)}</b><small>${esc(u.className)} · @${esc(u.username)}</small></div>
-            ${srv.twoFA ? '<span class="badge good">🛡️ 2FA açık</span>' : '<span class="badge bad">⚠️ 2FA kapalı</span>'}
+            ${srv.twoFA ? '<span class="badge good">🛡️ 2FA on</span>' : '<span class="badge bad">⚠️ 2FA off</span>'}
           </div>
           ${posts}
         </div>`;
@@ -545,30 +545,30 @@
       const on = srv.twoFA;
       return `
         <div class="sn">
-          <div class="sn-bar"><button class="sn-icon-btn" data-action="sn-back">‹ Geri</button><b>Ayarlar</b><span class="sn-bar-sp"></span></div>
+          <div class="sn-bar"><button class="sn-icon-btn" data-action="sn-back">‹ Back</button><b>Settings</b><span class="sn-bar-sp"></span></div>
           <div class="set-group">
-            <div class="set-title">Güvenlik</div>
+            <div class="set-title">Security</div>
             <div class="set-row">
-              <div><b>İki adımlı doğrulama (2FA)</b><small>${on ? 'Açık: girişte telefonuna kod gelir' : 'Kapalı: sadece şifre yeterli'}</small></div>
-              <button class="switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="İki adımlı doğrulama" data-action="toggle-2fa" data-guide="toggle-2fa"${this.allow2FA ? '' : ' disabled'}></button>
+              <div><b>Two-step verification (2FA)</b><small>${on ? 'On: a code comes to your phone when you log in' : 'Off: only the password is needed'}</small></div>
+              <button class="switch${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Two-step verification" data-action="toggle-2fa" data-guide="toggle-2fa"${this.allow2FA ? '' : ' disabled'}></button>
             </div>
-            ${this.allow2FA ? '' : '<div class="set-note">🔒 Bu sekmede 2FA kapalı kalıyor. Denemek için <b>2FA Açık</b> sekmesine geç.</div>'}
-            <div class="set-row"><div><b>Şifre</b><small>••••••• · 3 ay önce değişti</small></div></div>
-            <div class="set-row"><div><b>Telefon numarası</b><small>${esc(srv.user.phone)}</small></div></div>
+            ${this.allow2FA ? '' : '<div class="set-note">🔒 2FA stays off in this tab. To try it, go to the <b>2FA On</b> tab.</div>'}
+            <div class="set-row"><div><b>Password</b><small>••••••• · changed 3 months ago</small></div></div>
+            <div class="set-row"><div><b>Phone number</b><small>${esc(srv.user.phone)}</small></div></div>
           </div>
-          <button class="ph-btn outline-bad" data-action="logout" data-guide="logout-btn">Çıkış yap</button>
+          <button class="ph-btn outline-bad" data-action="logout" data-guide="logout-btn">Log out</button>
         </div>`;
     }
 
     _snSetupPhone() {
       return `
         <div class="sn">
-          <div class="sn-bar"><button class="sn-icon-btn" data-action="sn-to-settings">‹ Geri</button><b>2FA kurulumu</b><span class="sn-bar-sp"></span></div>
+          <div class="sn-bar"><button class="sn-icon-btn" data-action="sn-to-settings">‹ Back</button><b>2FA setup</b><span class="sn-bar-sp"></span></div>
           <div class="sn-head-icon">🔐</div>
-          <h3>İki adımlı doğrulamayı aç</h3>
-          <p class="lead">Giriş yaparken şifrenden sonra telefonuna gelen bir kodu da soracağız. Şifren çalınsa bile hesabın güvende kalır.</p>
-          <label>Kodlar bu numaraya gelecek<input value="${esc(this.server.user.phone)}" disabled></label>
-          <button class="ph-btn" data-action="setup-send" data-guide="setup-send">📩 Kod gönder</button>
+          <h3>Turn on two-step verification</h3>
+          <p class="lead">When you log in, we will ask for your password and then for a code from your phone. Your account stays safe, even if someone steals your password.</p>
+          <label>Codes will come to this number<input value="${esc(this.server.user.phone)}" disabled></label>
+          <button class="ph-btn" data-action="setup-send" data-guide="setup-send">📩 Send code</button>
         </div>`;
     }
 
@@ -576,9 +576,9 @@
       return `
         <div class="sn sn-center">
           <div class="sn-head-icon big">✅</div>
-          <h3>2FA açıldı!</h3>
-          <p class="lead">Artık biri şifreni bilse bile, telefonuna gelen kod olmadan hesabına giremez.</p>
-          <button class="ph-btn green" data-action="sn-to-settings" data-guide="setup-done-btn">Tamam</button>
+          <h3>2FA is on!</h3>
+          <p class="lead">Now, even if someone knows your password, they can't get in without the code on your phone.</p>
+          <button class="ph-btn green" data-action="sn-to-settings" data-guide="setup-done-btn">OK</button>
         </div>`;
     }
 
@@ -597,14 +597,14 @@
             <button class="msg-item" data-action="open-thread" data-from="${esc(last.thread)}"${first.phish ? ' data-guide="thread-phish"' : ''}>
               <span class="msg-avatar">${first.avatar || '👤'}</span>
               <span class="msg-item-main"><b>${esc(last.thread)}</b><span class="msg-preview">${esc(last.text)}</span></span>
-              ${unread ? '<span class="msg-dot" aria-label="okunmadı"></span>' : ''}
+              ${unread ? '<span class="msg-dot" aria-label="unread"></span>' : ''}
             </button>`;
         }).join('');
         return `
           <div class="msg">
-            <div class="msg-bar"><button class="sn-icon-btn" data-action="home" data-guide="msg-home">‹ Ana ekran</button><span class="sn-bar-sp"></span></div>
-            <div class="msg-title">Mesajlar</div>
-            ${items || '<div class="msg-empty">Henüz mesaj yok 📭</div>'}
+            <div class="msg-bar"><button class="sn-icon-btn" data-action="home" data-guide="msg-home">‹ Home</button><span class="sn-bar-sp"></span></div>
+            <div class="msg-title">Messages</div>
+            ${items || '<div class="msg-empty">No messages yet 📭</div>'}
           </div>`;
       }
 
@@ -615,16 +615,16 @@
         if (m.sys) return `<div class="msg-sys">${esc(m.text)}</div>`;
         let html = `<div class="msg-time">${esc(m.time)}</div><div class="bubble ${m.out ? 'out' : 'in'}">${withCode(m.text, m.code, 'code')}</div>`;
         if (m.choices && !m.answered) {
-          html += `<div class="msg-choices"><div class="msg-choices-label">Ne yapacaksın?</div>${m.choices.map((c) =>
+          html += `<div class="msg-choices"><div class="msg-choices-label">What will you do?</div>${m.choices.map((c) =>
             `<button class="ph-btn ${c.cls || ''}" data-action="choice" data-msg="${m.id}" data-choice="${c.id}">${esc(c.label)}</button>`).join('')}</div>`;
         }
         return html;
       }).join('');
       return `
         <div class="msg">
-          <div class="msg-bar"><button class="sn-icon-btn" data-action="msg-back" aria-label="Geri">‹</button><span class="msg-who"><span class="msg-avatar sm">${first.avatar || '👤'}</span><b>${esc(s.thread)}</b></span><span class="sn-bar-sp"></span></div>
+          <div class="msg-bar"><button class="sn-icon-btn" data-action="msg-back" aria-label="Back">‹</button><span class="msg-who"><span class="msg-avatar sm">${first.avatar || '👤'}</span><b>${esc(s.thread)}</b></span><span class="sn-bar-sp"></span></div>
           <div class="msg-thread">
-            ${first.unknown ? '<div class="msg-unknown">⚠️ Bu numara rehberinde kayıtlı değil. Gerçek SınıfNet mesajları "SınıfNet" adıyla gelir.</div>' : ''}
+            ${first.unknown ? '<div class="msg-unknown">⚠️ This number is not in your contacts. Real ClassNet messages come from "ClassNet".</div>' : ''}
             ${bubbles}
           </div>
         </div>`;

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2FA Simulation · 2FA Workshop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phone.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">🔐 2FA Workshop</a>
+      <nav class="nav" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="password.html">🔑 Password Check</a>
+        <a href="simulation.html" aria-current="page">📱 2FA Simulation</a>
+        <a href="scenarios.html">🧩 Scenarios</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sim-strip">⚠️ This is a simulation. Don't type your real password. Nothing is sent to the internet.</div>
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="Simulation mode">
+      <button class="tab" role="tab" data-tab="off" aria-controls="tab-off">🔓 2FA Off</button>
+      <button class="tab" role="tab" data-tab="on" aria-controls="tab-on">🔐 2FA On</button>
+      <button class="tab" role="tab" data-tab="compare" aria-controls="tab-compare">⚖️ Side by side</button>
+    </div>
+    <section id="tab-off" role="tabpanel" hidden></section>
+    <section id="tab-on" role="tabpanel" hidden></section>
+    <section id="tab-compare" role="tabpanel" hidden></section>
+  </main>
+
+  <script src="js/util.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/simulation.js"></script>
+</body>
+</html>

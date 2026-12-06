@@ -1,4 +1,4 @@
-/* Şifre gücü kontrolü. Hiçbir şey kaydedilmez veya gönderilmez. */
+/* Password strength check. Nothing is saved or sent. */
 (function () {
   'use strict';
   const TFA = window.TFA;
@@ -10,12 +10,15 @@
     'kedi123', 'köpek123', 'kopek123', 'galatasaray', 'fenerbahçe', 'fenerbahce', 'beşiktaş', 'besiktas',
     'trabzonspor', 'ankara', 'istanbul', 'türkiye', 'turkiye', 'minecraft', 'roblox', 'fortnite', 'pokemon',
     'football', 'futbol', 'canım', 'canim', 'sevgilim', 'aaaaaa', '1907', '1903', '1905', '1967',
+    'kitty123', 'monkey', 'letmein', 'princess', 'sunshine', 'dragon', 'baseball', 'superman', 'batman', 'welcome',
+    'hello123', 'starwars', 'master', 'shadow', 'freedom', 'whatever', 'trustno1', 'ninja', 'passw0rd', 'qwertyuiop',
   ]);
   const WORDS = [
     'kedi', 'kopek', 'köpek', 'deniz', 'ali', 'ayse', 'ayşe', 'mehmet', 'ahmet', 'elif', 'zeynep', 'mert', 'ege',
     'okul', 'futbol', 'araba', 'elma', 'mavi', 'pembe', 'sevgi', 'ask', 'aşk', 'admin', 'password', 'sifre',
     'şifre', 'qwerty', 'galatasaray', 'fenerbahce', 'fenerbahçe', 'besiktas', 'beşiktaş', 'minecraft', 'roblox',
-    'oyun', 'parola', 'merhaba', 'selam',
+    'oyun', 'parola', 'merhaba', 'selam', 'kitty', 'cat', 'dog', 'puppy', 'school', 'love', 'hello', 'blue', 'pink',
+    'game', 'student', 'monkey', 'football', 'soccer',
   ];
   const SEQUENCES = ['0123456789', 'abcçdefgğhıijklmnoöprsştuüvyz', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuıopğü', 'asdfghjklşi', 'zxcvbnmöç'];
 
@@ -65,25 +68,26 @@
   }
 
   function formatTime(s) {
-    const nf = (n) => Math.round(n).toLocaleString('tr-TR');
-    if (s < 1) return 'göz açıp kapayıncaya kadar ⚡';
-    if (s < 60) return `${nf(s)} saniye`;
-    if (s < 3600) return `${nf(s / 60)} dakika`;
-    if (s < 86400) return `${nf(s / 3600)} saat`;
+    const nf = (n) => Math.round(n).toLocaleString('en-GB');
+    const unit = (n, one, many) => `${nf(n)} ${Math.round(n) === 1 ? one : many}`;
+    if (s < 1) return 'less than a second ⚡';
+    if (s < 60) return unit(s, 'second', 'seconds');
+    if (s < 3600) return unit(s / 60, 'minute', 'minutes');
+    if (s < 86400) return unit(s / 3600, 'hour', 'hours');
     const years = s / 31536000;
-    if (years < 1) return `${nf(s / 86400)} gün`;
-    if (years < 1000) return `${nf(years)} yıl`;
-    if (years < 1e6) return `${nf(years / 1000)} bin yıl 🏛️`;
-    if (years < 1e9) return 'milyonlarca yıl 🦕';
-    return 'milyarlarca yıl (Dünya\'nın yaşından fazla!) 🌍';
+    if (years < 1) return unit(s / 86400, 'day', 'days');
+    if (years < 1000) return unit(years, 'year', 'years');
+    if (years < 1e6) return `${nf(years / 1000)} thousand years 🏛️`;
+    if (years < 1e9) return 'millions of years 🦕';
+    return 'billions of years (older than the Earth!) 🌍';
   }
 
   const LEVELS = [
-    { name: 'Çok zayıf 😱', color: '#dc2626', pct: 8 },
-    { name: 'Zayıf 😟', color: '#ea580c', pct: 28 },
-    { name: 'Orta 😐', color: '#d97706', pct: 52 },
-    { name: 'Güçlü 🙂', color: '#65a30d', pct: 78 },
-    { name: 'Çok güçlü 💪', color: '#16a34a', pct: 100 },
+    { name: 'Very weak 😱', color: '#dc2626', pct: 8 },
+    { name: 'Weak 😟', color: '#ea580c', pct: 28 },
+    { name: 'OK 😐', color: '#d97706', pct: 52 },
+    { name: 'Strong 🙂', color: '#65a30d', pct: 78 },
+    { name: 'Very strong 💪', color: '#16a34a', pct: 100 },
   ];
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -102,7 +106,7 @@
       const pw = input.value;
       if (!pw) {
         bar.style.width = '0';
-        levelText.textContent = 'Bir şifre yaz...';
+        levelText.textContent = 'Type a password...';
         levelText.style.color = '';
         lenText.textContent = '';
         crack.textContent = '—';
@@ -116,26 +120,26 @@
       bar.style.background = lv.color;
       levelText.textContent = lv.name;
       levelText.style.color = lv.color;
-      lenText.textContent = `${r.len} karakter`;
+      lenText.textContent = `${r.len} ${r.len === 1 ? 'character' : 'characters'}`;
       crack.textContent = formatTime(r.seconds);
 
       const items = [
-        [r.len >= 12, 'En az 12 karakter'],
-        [r.lower, 'Küçük harf (a-z)'],
-        [r.upper, 'Büyük harf (A-Z)'],
-        [r.digit, 'Rakam (0-9)'],
-        [r.symbol, 'Sembol (! ? - @ # …)'],
-        [!r.common, 'Çok bilinen bir şifre değil', true],
-        [!r.sequence && !r.repeat, 'Sıra/tekrar yok (123, abc, aaa)', true],
-        [!r.dictionary && !r.year, 'İsim, kelime+sayı veya yıl değil', true],
+        [r.len >= 12, 'At least 12 characters'],
+        [r.lower, 'Small letters (a-z)'],
+        [r.upper, 'Capital letters (A-Z)'],
+        [r.digit, 'Numbers (0-9)'],
+        [r.symbol, 'Symbols (! ? - @ # …)'],
+        [!r.common, 'Not a very common password', true],
+        [!r.sequence && !r.repeat, 'No easy patterns (123, abc, aaa)', true],
+        [!r.dictionary && !r.year, 'Not a name, word+number or year', true],
       ];
       checks.innerHTML = items.map(([ok, label, bad]) =>
         `<li class="${ok ? 'ok' : bad ? 'no-bad' : ''}">${ok ? '✅' : bad ? '⚠️' : '⬜'} ${label}</li>`).join('');
 
       const warnings = [];
-      if (r.common) warnings.push('Bu şifre hacker listelerinde <b>en çok denenen</b> şifrelerden biri. Saniyeler içinde bulunur!');
-      if (r.dictionary || r.year) warnings.push('İsim, sevdiğin takım veya doğum yılı gibi şeyler <b>kolay tahmin edilir</b>.');
-      if (!r.common && r.len < 10) warnings.push('Kısa şifreler zayıftır. <b>Uzunluk</b> en önemli kuraldır!');
+      if (r.common) warnings.push('Hackers try this password <b>very often</b>. They can find it in seconds!');
+      if (r.dictionary || r.year) warnings.push('Names, favourite teams and birth years are <b>easy to guess</b>.');
+      if (!r.common && r.len < 10) warnings.push('Short passwords are weak. <b>Length</b> is the most important rule!');
       warn.hidden = warnings.length === 0;
       warn.innerHTML = warnings.map((w) => `<div>⚠️ ${w}</div>`).join('');
     }
@@ -144,7 +148,7 @@
     toggle.addEventListener('click', () => {
       const masked = TFA.isMasked(input);
       TFA.setMasked(input, !masked);
-      toggle.textContent = masked ? '🙈 Gizle' : '👁️ Göster';
+      toggle.textContent = masked ? '🙈 Hide' : '👁️ Show';
     });
     document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
       input.value = b.dataset.try;

@@ -1,4 +1,4 @@
-/* Kurmaca "SınıfNet" sunucusu: hesap, oturumlar, SMS kodları. Hepsi tarayıcı belleğinde. */
+/* Fake "ClassNet" server: account, sessions, SMS codes. Everything stays in browser memory. */
 (function () {
   'use strict';
   const TFA = window.TFA;
@@ -11,8 +11,8 @@
       opts = opts || {};
       this.bus = bus;
       this.user = {
-        username: 'ogrenci',
-        password: 'kedi123',
+        username: 'student',
+        password: 'kitty123',
         name: 'Deniz',
         className: '7-B',
         avatar: '🦊',
@@ -22,9 +22,9 @@
       this.sessions = {}; // device -> true
       this.pending = {}; // key -> { code, expires, ttl }
       this.posts = [
-        { author: 'Deniz', avatar: '🦊', text: 'Bugün fen dersinde volkan deneyi yaptık 🌋', time: '2 sa' },
-        { author: 'Ege', avatar: '🐼', text: 'Matematik ödevi yarına mıydı? 😅', time: '3 sa' },
-        { author: 'Deniz', avatar: '🦊', text: 'Basketbol maçını kazandık! 🏀🏆', time: '1 gün' },
+        { author: 'Deniz', avatar: '🦊', text: 'We made a volcano in science class today 🌋', time: '2h' },
+        { author: 'Ege', avatar: '🐼', text: 'Is the maths homework for tomorrow? 😅', time: '3h' },
+        { author: 'Deniz', avatar: '🦊', text: 'We won the basketball game! 🏀🏆', time: '1d' },
       ];
     }
 
@@ -41,13 +41,13 @@
 
     _check(key, code) {
       const p = this.pending[key];
-      if (!p) return { ok: false, error: 'Bu kod artık geçerli değil. Yeni kod iste.' };
+      if (!p) return { ok: false, error: 'This code does not work any more. Ask for a new code.' };
       if (Date.now() > p.expires) {
-        return { ok: false, expired: true, error: '⏰ Kodun süresi doldu. "Kodu tekrar gönder"e bas.' };
+        return { ok: false, expired: true, error: '⏰ This code is too old. Tap "Send code again".' };
       }
       if (String(code) !== p.code) {
         this.bus.emit('codeFailed', { device: key });
-        return { ok: false, error: 'Kod yanlış. Bildirimdeki kodu tekrar kontrol et.' };
+        return { ok: false, error: 'Wrong code. Check the code in the notification again.' };
       }
       delete this.pending[key];
       this.bus.emit('codeVerified', { device: key });
@@ -55,10 +55,10 @@
     }
 
     login(device, username, password) {
-      const u = String(username || '').trim().toLocaleLowerCase('tr');
+      const u = String(username || '').trim().toLowerCase();
       if (u !== this.user.username || password !== this.user.password) {
         this.bus.emit('loginFailed', { device });
-        return { ok: false, error: 'Kullanıcı adı veya şifre yanlış.' };
+        return { ok: false, error: 'Wrong username or password.' };
       }
       if (!this.twoFA) {
         this.sessions[device] = true;
@@ -118,7 +118,7 @@
         author: this.user.name,
         avatar: this.user.avatar,
         text,
-        time: 'şimdi',
+        time: 'now',
         byHacker: device === 'hacker',
       };
       this.posts.unshift(post);

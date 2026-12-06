@@ -1,128 +1,128 @@
-/* 4. ders senaryoları: kısa durumlar, anında geri bildirim, rozet. İlerleme yalnızca bu tarayıcıda tutulur. */
+/* Lesson 4 scenarios: short stories, instant feedback, badge. Progress stays in this browser only. */
 (function () {
   'use strict';
   const TFA = window.TFA;
   const esc = TFA.esc;
-  const KEY = 'tfa-senaryolar-v1';
+  const KEY = 'tfa-scenarios-v1';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   // Story/explanation HTML is static, trusted content written here.
   const SCENARIOS = [
     {
       emoji: '🔒',
-      title: 'İki kilit',
-      story: "Deniz'in SınıfNet hesabında 2FA açık. Bir hacker, sızan bir listeden Deniz'in şifresini öğrendi.",
-      question: 'Hacker hesaba girebilir mi?',
+      title: 'Two locks',
+      story: "Deniz has 2FA on for their ClassNet account. A hacker found Deniz's password in a leaked list.",
+      question: 'Can the hacker get into the account?',
       options: [
-        'Evet, şifreyi bildiği için hemen girer.',
-        "Hayır, Deniz'in telefonuna gelen kodu da bilmesi gerekir.",
-        'Sadece gece saatlerinde girebilir.',
+        'Yes, the hacker knows the password, so they get in right away.',
+        "No, the hacker also needs the code that comes to Deniz's phone.",
+        'Only at night.',
       ],
       correct: 1,
-      explain: "2FA açıkken giriş için iki şey gerekir: <b>şifre</b> (bildiğin şey) ve <b>telefona gelen kod</b> (sahip olduğun şey). Hacker'da sadece biri var.",
+      explain: "With 2FA on, you need two things to log in: your <b>password</b> (something you know) and <b>the code on your phone</b> (something you have). The hacker has only one of them.",
     },
     {
       emoji: '📩',
-      title: 'Beklenmedik kod',
-      story: 'Akşam ödev yaparken telefonuna bu SMS geldi. Ama sen hiçbir yere giriş yapmıyordun!',
-      msg: { from: 'SınıfNet', text: 'SınıfNet doğrulama kodun: 381920. Bu kodu kimseyle paylaşma!' },
-      question: 'Bu ne anlama gelebilir, ne yaparsın?',
+      title: 'A code you did not ask for',
+      story: 'You are doing your homework in the evening. This SMS comes to your phone. But you are not logging in anywhere!',
+      msg: { from: 'ClassNet', text: 'Your ClassNet code is 381920. Never share this code with anyone!' },
+      question: 'What can this mean? What do you do?',
       options: [
-        'Önemli değil, mesajı silip unuturum.',
-        'Kodu bir yere not ederim, belki lazım olur.',
-        'Biri şifremi biliyor olabilir! Kodu kimseye vermem ve şifremi hemen değiştiririm.',
+        'It is not important. I delete the message and forget it.',
+        'I write the code down. Maybe I will need it.',
+        "Someone may know my password! I don't give the code to anyone and I change my password now.",
       ],
       correct: 2,
-      explain: "Sen giriş yapmıyorsan kodu <b>başka biri</b> istemiş demektir; yani şifren çalınmış olabilir. 2FA hacker'ı durdurdu ama şifreni de değiştirmelisin ve bir büyüğüne haber vermelisin.",
+      explain: "If you are not logging in, <b>someone else</b> asked for this code. So your password may be stolen. 2FA stopped the hacker, but you should also change your password and tell an adult.",
     },
     {
       emoji: '🧑‍🤝‍🧑',
-      title: 'Arkadaşın istiyor',
-      story: "Sınıf arkadaşın Ege'den mesaj geldi:",
-      msg: { from: 'Ege 🐼', text: 'Oyunda sana hediye göndereceğim 🎁 Telefonuna şimdi bir kod gelecek, onu bana yazar mısın?' },
-      question: 'Ne yaparsın?',
+      title: 'Your friend asks',
+      story: 'You get a message from your classmate Ege:',
+      msg: { from: 'Ege 🐼', text: "I'm sending you a gift in the game 🎁 A code will come to your phone now. Can you send it to me?" },
+      question: 'What do you do?',
       options: [
-        "Kodu Ege'ye yazmam. Doğrulama kodu sadece benim içindir.",
-        'Ege arkadaşım, kodu yazarım.',
-        'Kodun sadece yarısını yazarım.',
+        "I don't send the code to Ege. A login code is only for me.",
+        'Ege is my friend, so I send the code.',
+        'I send only half of the code.',
       ],
       correct: 0,
-      explain: "Kodu kim isterse istesin <b>paylaşma</b>. Hediye almak için kod gerekmez. Üstelik Ege'nin hesabı ele geçirilmiş olabilir; mesajı aslında bir hacker yazıyor olabilir!",
+      explain: "<b>Don't share</b> the code, no matter who asks. You don't need a code to get a gift. Also, maybe someone stole Ege's account, and a hacker is writing the message!",
     },
     {
       emoji: '⚠️',
-      title: 'Hesabın kapanacak!',
-      story: 'Bilmediğin bir numaradan şu mesaj geldi:',
-      msg: { from: '0543 ••• 13 37', text: 'SINIFNET DESTEK: Hesabınız 1 saat içinde KAPATILACAK! Kapanmaması için şifrenizi ve gelen kodu bu numaraya yazın.' },
-      question: 'Bu mesaja ne yaparsın?',
+      title: 'Your account will close!',
+      story: 'You get this message from a number you don\'t know:',
+      msg: { from: '0543 ••• 13 37', text: 'CLASSNET SUPPORT: Your account will CLOSE in 1 hour! To stop this, send your password and the code to this number.' },
+      question: 'What do you do with this message?',
       options: [
-        'Hemen yazarım, hesabım kapanmasın.',
-        'Sadece şifremi yazarım, kodu yazmam.',
-        'Cevap vermem ve bir büyüğüme gösteririm. Gerçek şirketler şifre veya kod istemez.',
+        "I answer quickly. I don't want my account to close.",
+        "I send only my password, not the code.",
+        "I don't answer and I show it to an adult. Real companies never ask for passwords or codes.",
       ],
       correct: 2,
-      explain: 'Korkutmak ve acele ettirmek dolandırıcıların en sevdiği hiledir (buna <b>oltalama</b> denir). Gerçek destek ekipleri şifreni veya kodunu <b>asla</b> sormaz. Mesajın bilinmeyen bir numaradan geldiğine de dikkat et!',
+      explain: "Scammers love to scare you and make you hurry. This trick is called <b>phishing</b>. Real support teams <b>never</b> ask for your password or code. Also look: the message came from an unknown number!",
     },
     {
       emoji: '🔁',
-      title: 'Her yerde aynı şifre',
-      story: 'Melis oyun sitesinde, okul hesabında ve sosyal medyada hep aynı şifreyi kullanıyor. Bir gün oyun sitesinin şifreleri sızdı.',
-      question: 'Ne olur?',
+      title: 'The same password everywhere',
+      story: 'Melis uses the same password for a game site, a school account and social media. One day, the passwords from the game site leak.',
+      question: 'What happens?',
       options: [
-        'Sadece oyun hesabı tehlikeye girer.',
-        'Hacker aynı şifreyi diğer sitelerde de dener; hepsi tehlikeye girer.',
-        'Hiçbir şey olmaz, şifreler gizlidir.',
+        'Only the game account is in danger.',
+        'The hacker tries the same password on the other sites too. All of the accounts are in danger.',
+        'Nothing happens. Passwords are secret.',
       ],
       correct: 1,
-      explain: "Hacker'lar sızan şifreleri <b>başka sitelerde de</b> dener. Her hesap için farklı şifre kullan ve 2FA'yı aç; böylece bir sızıntı tüm hesaplarını açamaz.",
+      explain: "Hackers try leaked passwords <b>on other sites too</b>. Use a different password for every account and turn on 2FA. Then one leak can't open all your accounts.",
     },
     {
       emoji: '💻',
-      title: 'Okul bilgisayarı',
-      story: "Bilişim dersinde okulun bilgisayarından SınıfNet'e girdin. Zil çaldı, ders bitti.",
-      question: 'Gitmeden önce ne yaparsın?',
+      title: 'The school computer',
+      story: 'In IT class, you logged in to ClassNet on a school computer. The bell rings and the lesson ends.',
+      question: 'What do you do before you leave?',
       options: [
-        'Hesabımdan çıkış yaparım.',
-        'Bilgisayarı öyle bırakırım, nasılsa sonra kapanır.',
-        'Sadece tarayıcı penceresini küçültürüm.',
+        'I log out of my account.',
+        'I just leave the computer. It will turn off later anyway.',
+        'I only make the browser window smaller.',
       ],
       correct: 0,
-      explain: 'Ortak bir bilgisayarda çıkış yapmazsan, sonraki kişi doğrudan hesabına girebilir. 2FA giriş yaparken korur; <b>açık bıraktığın</b> oturumu korumaz!',
+      explain: "If you don't log out on a shared computer, the next person can go right into your account. 2FA protects you when you log in. It can't protect an account you <b>leave open</b>!",
     },
     {
       emoji: '📸',
-      title: 'Ekran görüntüsü',
-      story: 'Telefonuna bir doğrulama kodu geldi ve ne olduğunu anlamadın.',
-      question: 'Ne yaparsın?',
+      title: 'Screenshot',
+      story: "A login code comes to your phone and you don't understand what it is.",
+      question: 'What do you do?',
       options: [
-        'Ekran görüntüsünü alıp sınıf grubuna "bu ne?" diye atarım.',
-        'Kodu kimseyle paylaşmadan, ne olduğunu ailemden veya öğretmenimden sorarım.',
-        'Ekran görüntüsünü atarım ama 5 dakika sonra silerim.',
+        'I take a screenshot and send it to the class group: "What is this?"',
+        "I don't share the code with anyone. I ask my family or my teacher what it is.",
+        'I send the screenshot, but I delete it 5 minutes later.',
       ],
       correct: 1,
-      explain: 'Kodu gruba atarsan herkes görür; şifreni bilen biri o kodla girebilir. Silinen mesajlar bile çoktan görülmüş veya kaydedilmiş olabilir.',
+      explain: "If you send the code to a group, everyone can see it. Someone who knows your password can use that code to log in. Even deleted messages may already be seen or saved.",
     },
     {
       emoji: '😩',
-      title: '2FA uğraştırıyor',
-      story: "Arkadaşın Can: \"Her girişte kod yazmak çok uğraştırıcı, 2FA'yı kapatacağım!\" diyor.",
-      question: 'Ona ne dersin?',
+      title: '2FA is annoying',
+      story: "Your friend Can says: \"Typing a code every time is so annoying. I'm going to turn off 2FA!\"",
+      question: 'What do you say?',
       options: [
-        'Haklısın, şifre yeterli.',
-        'Sadece hafta içi açık tut, hafta sonu kapat.',
-        'Kapatma! Birkaç saniye sürüyor ama şifren çalınsa bile hesabını korur.',
+        'You are right. A password is enough.',
+        'Keep it on during the week and turn it off at the weekend.',
+        "Don't turn it off! It takes a few seconds, but it protects your account even if someone steals your password.",
       ],
       correct: 2,
-      explain: "2FA kapının <b>ikinci kilidi</b> gibidir. Kod yazmak birkaç saniye sürer ama hesabını geri almaya çalışmak günler sürebilir.",
+      explain: "2FA is like a <b>second lock</b> on your door. Typing a code takes a few seconds. Getting a stolen account back can take days.",
     },
     {
       emoji: '🔑',
-      title: 'En iyi şifre',
-      story: 'Yeni bir hesap açıyorsun ve şifre seçmen gerekiyor.',
-      question: 'Hangisi en güçlü şifre?',
-      options: ['deniz2012', 'Mor-Fil-Gitar-Bulut', '123456789'],
+      title: 'The best password',
+      story: 'You are making a new account and you need to choose a password.',
+      question: 'Which password is the strongest?',
+      options: ['deniz2012', 'Purple-Elephant-Guitar-Cloud', '123456789'],
       correct: 1,
-      explain: 'Uzun ve rastgele kelimelerden oluşan şifreler hem <b>güçlü</b> hem de hatırlaması kolaydır. İsim, doğum yılı ve 123456 gibi şifreler saniyeler içinde tahmin edilir. <a href="sifre.html">Şifre Kontrol</a> sayfasında kendin dene!',
+      explain: 'Long passwords made of random words are <b>strong</b> and easy to remember. Names, birth years and passwords like 123456 are guessed in seconds. Try it yourself on the <a href="password.html">Password Check</a> page!',
     },
   ];
 
@@ -141,19 +141,19 @@
     root().innerHTML = `
       <section class="card quiz-card">
         <div class="sc-emoji">🧩</div>
-        <h1 class="sc-title">Senaryolar · 4. Ders</h1>
-        <p class="sc-story">${SCENARIOS.length} kısa durum var. Her birinde ne yapman gerektiğini seç. Cevabının doğru olup olmadığını ve nedenini hemen göreceksin.</p>
+        <h1 class="sc-title">Scenarios · Lesson 4</h1>
+        <p class="sc-story">There are ${SCENARIOS.length} short stories. In each one, choose what you should do. You will see right away if your answer is correct, and why.</p>
         ${resume ? `
-          <p>Kaldığın yerden devam edebilirsin: <b>${esc(state.name)}</b> · Soru ${state.answers.length + 1}/${SCENARIOS.length}</p>
+          <p>You can continue where you stopped: <b>${esc(state.name)}</b> · Question ${state.answers.length + 1}/${SCENARIOS.length}</p>
           <div class="quiz-nav" style="justify-content:flex-start">
-            <button class="btn btn-primary btn-lg" data-q="resume">▶ Devam et</button>
-            <button class="btn btn-lg" data-q="restart">↺ Baştan başla</button>
+            <button class="btn btn-primary btn-lg" data-q="resume">▶ Continue</button>
+            <button class="btn btn-lg" data-q="restart">↺ Start again</button>
           </div>` : `
           <form data-q-form="start">
-            <label class="start-field">Adın veya takma adın
-              <input name="name" maxlength="30" autocomplete="off" placeholder="Örnek: Mavi Kartal" required>
+            <label class="start-field">Your name or nickname
+              <input name="name" maxlength="30" autocomplete="off" placeholder="Example: Blue Eagle" required>
             </label>
-            <button class="btn btn-primary btn-lg" type="submit">Başla →</button>
+            <button class="btn btn-primary btn-lg" type="submit">Start →</button>
           </form>`}
       </section>`;
     const input = root().querySelector('input[name="name"]');
@@ -179,7 +179,7 @@
     const last = i === SCENARIOS.length - 1;
     root().innerHTML = `
       <section class="card quiz-card">
-        <div class="quiz-top"><span>👤 ${esc(state.name)}</span><span>Soru ${i + 1} / ${SCENARIOS.length}</span></div>
+        <div class="quiz-top"><span>👤 ${esc(state.name)}</span><span>Question ${i + 1} / ${SCENARIOS.length}</span></div>
         <div class="quiz-progress"><span style="width:${pct}%"></span></div>
         <div class="sc-emoji">${sc.emoji}</div>
         <h2 class="sc-title">${sc.title}</h2>
@@ -189,20 +189,20 @@
         <div class="options">${options}</div>
         ${answered ? `
           <div class="feedback ${good ? 'good' : 'bad'}" role="status">
-            <h3>${good ? '✅ Doğru!' : '❌ Tam değil.'}</h3>
+            <h3>${good ? '✅ Correct!' : '❌ Not quite.'}</h3>
             <p>${sc.explain}</p>
           </div>
-          <div class="quiz-nav"><button class="btn btn-primary btn-lg" data-q="next">${last ? '🏁 Sonucu gör' : 'Sonraki soru →'}</button></div>` : ''}
+          <div class="quiz-nav"><button class="btn btn-primary btn-lg" data-q="next">${last ? '🏁 See your result' : 'Next question →'}</button></div>` : ''}
       </section>`;
     const nextBtn = root().querySelector('[data-q="next"]');
     if (nextBtn) nextBtn.focus({ preventScroll: true });
   }
 
   function badgeFor(score, total) {
-    if (score === total) return { emoji: '🏆', name: 'Hesap Koruyucu · Altın', text: 'Mükemmel! Hesaplarını korumayı çok iyi biliyorsun.' };
-    if (score >= total - 2) return { emoji: '🥈', name: 'Hesap Koruyucu · Gümüş', text: 'Çok iyi! Birkaç küçük noktaya daha dikkat et.' };
-    if (score >= Math.ceil(total / 2)) return { emoji: '🥉', name: 'Hesap Koruyucu · Bronz', text: 'İyi başlangıç! Açıklamaları tekrar oku.' };
-    return { emoji: '🌱', name: 'Güvenlik Çırağı', text: 'Simülasyonu bir daha oynayıp tekrar dene!' };
+    if (score === total) return { emoji: '🏆', name: 'Account Guardian · Gold', text: 'Perfect! You know how to protect your accounts very well.' };
+    if (score >= total - 2) return { emoji: '🥈', name: 'Account Guardian · Silver', text: 'Very good! Be careful about a few small things.' };
+    if (score >= Math.ceil(total / 2)) return { emoji: '🥉', name: 'Account Guardian · Bronze', text: 'A good start! Read the explanations again.' };
+    return { emoji: '🌱', name: 'Safety Learner', text: 'Play the simulation one more time, then try again!' };
   }
 
   function renderResult() {
@@ -211,9 +211,9 @@
     const b = badgeFor(score, total);
     const review = SCENARIOS.map((sc, i) => {
       const ok = state.answers[i] === sc.correct;
-      return `<li class="${ok ? '' : 'wrong'}">${ok ? '✅' : '❌'} <b>${sc.emoji} ${sc.title}</b>${ok ? '' : `<small>Doğru cevap: ${LETTERS[sc.correct]}) ${esc(sc.options[sc.correct])}</small>`}</li>`;
+      return `<li class="${ok ? '' : 'wrong'}">${ok ? '✅' : '❌'} <b>${sc.emoji} ${sc.title}</b>${ok ? '' : `<small>Correct answer: ${LETTERS[sc.correct]}) ${esc(sc.options[sc.correct])}</small>`}</li>`;
     }).join('');
-    const date = new Date(state.finishedAt || Date.now()).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+    const date = new Date(state.finishedAt || Date.now()).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
     root().innerHTML = `
       <section class="card quiz-card">
         <div class="result-head">
@@ -225,9 +225,9 @@
         </div>
         <ul class="review">${review}</ul>
         <div class="result-actions">
-          <button class="btn btn-primary btn-lg" data-q="restart">↺ Tekrar dene</button>
-          <button class="btn btn-lg" data-q="print">🖨️ Yazdır</button>
-          <a class="btn btn-lg" href="index.html">🏠 Ana sayfa</a>
+          <button class="btn btn-primary btn-lg" data-q="restart">↺ Try again</button>
+          <button class="btn btn-lg" data-q="print">🖨️ Print</button>
+          <a class="btn btn-lg" href="index.html">🏠 Home</a>
         </div>
       </section>`;
   }
